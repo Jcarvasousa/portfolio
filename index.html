@@ -15,6 +15,11 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible{outline:2px solid var(-
 h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.demo .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:0;cursor:pointer;color:#fff;font:600 15px/1 inherit;background:linear-gradient(180deg,rgba(5,8,15,.15),rgba(5,8,15,.55))}
+.demo .play i{width:72px;height:72px;border-radius:50%;background:#4c8dff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(76,141,255,.25);transition:transform .2s}
+.demo .play:hover i{transform:scale(1.08)}
+.demo .play i:after{content:"";margin-left:5px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+.demo.on .play{display:none}
 </style>
 </head>
 <body>
@@ -116,7 +121,7 @@ section.blk{padding:64px 0 8px}
 .proj ul{margin:0 0 16px;padding-left:18px;color:#cbd6ea}.proj li{margin-bottom:6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .chip{font:500 12.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
-.demo{align-self:start;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05080f;box-shadow:0 0 0 4px rgba(76,141,255,.10)}.demo video{display:block;width:100%;aspect-ratio:16/9;background:#05080f}
+.demo{position:relative;align-self:start;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05080f;box-shadow:0 0 0 4px rgba(76,141,255,.10)}.demo video{display:block;width:100%;aspect-ratio:16/9;background:#05080f}
 .cred{font:500 13px var(--mono);color:var(--mute);margin-top:12px}.cred b{color:var(--text)}
 .mini{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
 .mini article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -147,6 +152,8 @@ section.blk{padding:64px 0 8px}
         <source src="gestao-manutencao.mp4" type="video/mp4">
         Seu navegador não reproduz este vídeo. Abra a demo pelo botão ao lado.
       </video>
+      <button class="play" type="button" aria-label="Reproduzir vídeo"><i></i><span>Assistir apresentação · 3 min</span></button>
+      <script>(function(){var d=document.getElementById('video-slot'),v=d.querySelector('video'),b=d.querySelector('.play');b.onclick=function(){d.classList.add('on');v.play()};v.addEventListener('play',function(){d.classList.add('on')})})();</script>
     </div>
   </div>
 </div></section>
