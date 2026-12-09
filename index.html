@@ -19,7 +19,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
 .demo .play i{width:72px;height:72px;border-radius:50%;background:#4c8dff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(76,141,255,.25);transition:transform .2s}
 .demo .play:hover i{transform:scale(1.08)}
 .demo .play i:after{content:"";margin-left:5px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
-.demo.on .play{display:none}
+.demo.on .play{display:none}.proj .cta{padding:0}
 </style>
 </head>
 <body>
@@ -30,7 +30,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
 .top .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;height:56px}
 .top b{font-family:var(--mono);font-size:15px}.top b i{color:var(--blue);font-style:normal}
 .top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{color:var(--mute);text-decoration:none;font-size:14px}.top nav a:hover{color:var(--text)}
-@media (max-width:560px){.top nav a:nth-child(n+4){display:none}}
+@media (max-width:560px){.top nav a:nth-child(n+4){display:none}.top nav{flex-wrap:nowrap;gap:14px}.top .wrap{gap:10px}.top b{font-size:14px;white-space:nowrap}}
 </style>
 <header class="top"><div class="wrap">
   <b>jcarvasousa<i>.</i>dev</b>
@@ -51,7 +51,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
 .icons svg.db{width:32px;height:32px}.icons svg.lg{width:36px;height:36px}
 @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (max-width:720px){.cover{grid-template-columns:1fr;padding:26px 22px;gap:14px}.bar{display:none}}
+@media (max-width:720px){.cover{grid-template-columns:1fr;padding:24px 20px 84px;gap:10px}.bar{display:none}.glyph{font-size:52px}.role{font-size:clamp(22px,7vw,30px)}.line{font-size:14px;margin-top:8px}.icons{gap:12px;margin-top:14px;flex-wrap:wrap}.icons svg.lg{width:30px;height:30px}.icons svg.db{width:28px;height:28px}}
 .who{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:-88px;padding:0 28px}
 .mono{width:176px;height:176px;border-radius:50%;flex:none;object-fit:cover;border:5px solid var(--bg);box-shadow:0 0 0 3px var(--blue)}@media (max-width:720px){.who{margin-top:-64px;padding:0 6px}.mono{width:128px;height:128px}}
 .who h1{font-size:clamp(28px,4.6vw,44px)}
@@ -153,7 +153,7 @@ section.blk{padding:64px 0 8px}
         Seu navegador não reproduz este vídeo. Abra a demo pelo botão ao lado.
       </video>
       <button class="play" type="button" aria-label="Reproduzir vídeo"><i></i><span>Assistir apresentação · 3 min</span></button>
-      <script>(function(){var d=document.getElementById('video-slot'),v=d.querySelector('video'),b=d.querySelector('.play');b.onclick=function(){d.classList.add('on');v.play()};v.addEventListener('play',function(){d.classList.add('on')})})();</script>
+      <script>(function(){var d=document.getElementById('video-slot'),v=d.querySelector('video'),b=d.querySelector('.play');v.controls=false;b.onclick=function(){d.classList.add('on');v.controls=true;v.play()};v.addEventListener('play',function(){d.classList.add('on');v.controls=true})})();</script>
     </div>
   </div>
 </div></section>
