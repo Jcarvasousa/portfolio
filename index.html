@@ -57,6 +57,11 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .pj .tag{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .pj h3{font-size:30px;margin:10px 0 0;letter-spacing:-.02em}.pj p{color:var(--mute);margin:12px 0 0;max-width:62ch}.pj .bar{margin-top:22px;justify-content:flex-start}.pj .cap{font-size:14px;margin-top:14px}
 .proj{margin-top:24px}.proj .sec{padding-top:64px}.proj .sec>h2{font-size:clamp(24px,3vw,32px)}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:44px auto 0}
+.edu article{border:1px solid var(--line2);border-radius:14px;padding:26px;background:var(--panel)}
+.edu span{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.edu h3{font-size:22px;line-height:1.25;margin:12px 0 0;letter-spacing:-.01em}.edu p{margin:8px 0 0;color:var(--mute);font-size:16px}
+@media (max-width:700px){.edu{grid-template-columns:1fr}}
 /* seções */
 .sec{padding:104px 24px 0;max-width:1100px;margin:0 auto}
 .sec>h2{text-align:center;font-size:clamp(32px,4.2vw,46px)}
@@ -167,7 +172,10 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
     <p>Sou estudante de Análise e Desenvolvimento de Sistemas na FIAP e venho de uma formação técnica em Eletroeletrônica, onde aprendi a ler esquemas, montar e testar, com contexto industrial.</p>
     <p>Aprendo na prática: levanto requisitos e regras de negócio com quem usa o sistema, transformo em funcionalidades e desenvolvo com apoio de IA (Claude e Claude Code), revisando cada alteração antes de aceitar.</p>
   </div>
-  <div class="chips"><span class="chip"><b>FIAP</b> · ADS</span><span class="chip"><b>COTUCA/UNICAMP</b> · Eletroeletrônica</span><span class="chip"><b>CS50x</b> · em andamento</span><span class="chip"><b>Maratona Java</b> · DevDojo</span></div>
+  <div class="edu">
+    <article><span>Cursando</span><h3>Análise e Desenvolvimento de Sistemas</h3><p>FIAP · Graduação tecnológica, EAD</p></article>
+    <article><span>2023 – 2025</span><h3>Técnico em Eletroeletrônica</h3><p>COTUCA · UNICAMP</p></article>
+  </div>
 </section>
 
 <section class="sec" id="stack">
