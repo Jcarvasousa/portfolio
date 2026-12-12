@@ -58,6 +58,7 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .pj{max-width:860px;margin:44px auto 0;border:1px solid var(--line2);border-radius:14px;padding:30px;background:var(--panel)}
 .pj .tag{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .pj h3{font-size:30px;margin:10px 0 0;letter-spacing:-.02em}.pj p{color:var(--mute);margin:12px 0 0;max-width:62ch}.pj .bar{margin-top:22px;justify-content:flex-start}.pj .cap{font-size:14px;margin-top:14px}
+.pj+.pj{margin-top:24px}
 .proj{margin-top:24px}.proj .sec{padding-top:64px}.proj .sec>h2{font-size:clamp(24px,3vw,32px)}
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:44px auto 0}
 .edu article{border:1px solid var(--line2);border-radius:14px;padding:26px;background:var(--panel)}
@@ -202,6 +203,14 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
     <p>Sistema de registro e gestão de manutenção industrial, com controle de estoque de peças. Nasceu de um problema real: sem rastreabilidade, manutenções e estoque viram compras desnecessárias e máquina parada.</p>
     <div class="bar"><a class="btn gold" href="https://frontend-gestao-manutencao.vercel.app">Abrir a demo</a><a class="btn" href="https://github.com/Jcarvasousa/gestao-manutencao-api"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
     <p class="cap">Dados fictícios. Login: demo / demo123 · o primeiro acesso pode levar até 1 min.</p>
+  </div>
+  <div class="pj">
+    <span class="tag">Projeto</span>
+    <h3>Agenda com Agente</h3>
+    <p>Organizador pessoal com um agente de IA que trabalha por mensagem. Peço pelo Telegram ou pelo app (&ldquo;adiciona academia amanhã às 7h&rdquo;) e o compromisso aparece no dia certo, dividido em manhã, tarde e noite. Rotinas fixas voltam zeradas todo dia, o agente manda três avisos por dia com o que ainda está pendente e propõe eventos a partir dos meus e-mails, que só entram na agenda depois do meu &ldquo;sim&rdquo;.</p>
+    <p>Python, FastAPI, PostgreSQL e Gemini, publicado no Railway. App instalável no celular (PWA). Feito com apoio do Claude Code, com testes automatizados para as regras da agenda.</p>
+    <div class="bar"><a class="btn" href="https://github.com/Jcarvasousa/agenda-agente"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
+    <p class="cap">Uso pessoal: o app é protegido por senha e o agente responde só ao meu Telegram.</p>
   </div>
   <div class="proj">
 <section class="sec" id="video">
