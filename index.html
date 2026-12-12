@@ -58,7 +58,6 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .pj{max-width:860px;margin:44px auto 0;border:1px solid var(--line2);border-radius:14px;padding:30px;background:var(--panel)}
 .pj .tag{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .pj h3{font-size:30px;margin:10px 0 0;letter-spacing:-.02em}.pj p{color:var(--mute);margin:12px 0 0;max-width:62ch}.pj .bar{margin-top:22px;justify-content:flex-start}.pj .cap{font-size:14px;margin-top:14px}
-.pj+.pj{margin-top:24px}
 .proj{margin-top:24px}.proj .sec{padding-top:64px}.proj .sec>h2{font-size:clamp(24px,3vw,32px)}
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:44px auto 0}
 .edu article{border:1px solid var(--line2);border-radius:14px;padding:26px;background:var(--panel)}
@@ -132,6 +131,32 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .contact{text-align:center}
 .mail{font:500 18px var(--mono);margin-top:22px;display:block}
 footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;text-align:center;color:var(--mute);font-size:14.5px}
+
+/* projetos em cartões + janela de detalhes */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;max-width:960px;margin:44px auto 0}
+.pcard{border:1px solid var(--line2);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.pcard .th{aspect-ratio:16/9;background-color:#000;background-size:cover;background-position:center;border-bottom:1px solid var(--line)}
+.pcard .bd{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pcard .tag{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pcard h3{font-size:26px;letter-spacing:-.02em}.pcard p{margin:0;color:var(--mute);font-size:15.5px}
+.pcard .btn{margin-top:auto;align-self:flex-start}
+.tgs{display:flex;gap:8px;flex-wrap:wrap}.tgs span{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:13.5px;color:#d8d8d2}
+.tgs.big{justify-content:center;margin-top:26px}.tgs.big span{font-size:15px;padding:7px 16px}
+dialog.modal{width:min(1040px,calc(100% - 20px));max-height:calc(100vh - 24px);margin:auto;padding:0;border:1px solid var(--line2);border-radius:16px;background:#050505;color:var(--text);overflow:auto}
+dialog.modal::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.mh{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:rgba(5,5,5,.96);border-bottom:1px solid var(--line)}
+.mh b{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.mx{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:16px;cursor:pointer}.mx:hover{border-color:var(--gold);color:var(--gold)}
+.mb{padding:26px 28px 40px}
+.mb .intro{max-width:70ch;margin:0 auto;color:#d8d8d2;text-align:center}
+.mb .cap{text-align:center;color:var(--mute);font-size:14px;margin:14px 0 0}
+.modal .sec.sub{padding:56px 0 0}.modal .sec.sub>h2{font-size:clamp(24px,3vw,32px)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:640px;margin:30px auto 0}
+.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line2)}
+.shots figcaption{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+.rows.static .row{grid-template-columns:220px 1fr}.rows.static .row:hover{background:transparent}
+@media (max-width:700px){.rows.static .row{grid-template-columns:1fr}.rows.static .row span{grid-row:auto}.mb{padding:20px 16px 32px}}
 </style>
 </head>
 <body>
@@ -185,35 +210,50 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
   <h2>Stack</h2>
   <p class="lead">Ferramentas que uso nos meus projetos.</p>
   <div class="stack">
-    <div class="tech"><svg viewBox="0 0 128 128" role="img" aria-label="Java"><use href="#i-java"/></svg><b>Java</b></div>
-    <div class="tech"><svg viewBox="0 0 128 128" role="img" aria-label="Python"><use href="#i-python"/></svg><b>Python</b></div>
-    <div class="tech"><svg viewBox="0 0 24 24" role="img" aria-label="SQL"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="#d3aa62" stroke-width="2"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#d3aa62" stroke-width="2"/></svg><b>SQL</b></div>
-    <div class="tech"><svg viewBox="0 0 128 128" role="img" aria-label="PostgreSQL"><use href="#i-postgresql"/></svg><b>PostgreSQL</b></div>
-    <div class="tech"><svg viewBox="0 0 128 128" role="img" aria-label="Git"><use href="#i-git"/></svg><b>Git</b></div>
-    <div class="tech"><svg viewBox="0 0 128 128" role="img" aria-label="GitHub"><use href="#i-github"/></svg><b>GitHub</b></div>
+    <div class="tgs"><svg viewBox="0 0 128 128" role="img" aria-label="Java"><use href="#i-java"/></svg><b>Java</b></div>
+    <div class="tgs"><svg viewBox="0 0 128 128" role="img" aria-label="Python"><use href="#i-python"/></svg><b>Python</b></div>
+    <div class="tgs"><svg viewBox="0 0 24 24" role="img" aria-label="SQL"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="#d3aa62" stroke-width="2"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#d3aa62" stroke-width="2"/></svg><b>SQL</b></div>
+    <div class="tgs"><svg viewBox="0 0 128 128" role="img" aria-label="PostgreSQL"><use href="#i-postgresql"/></svg><b>PostgreSQL</b></div>
+    <div class="tgs"><svg viewBox="0 0 128 128" role="img" aria-label="Git"><use href="#i-git"/></svg><b>Git</b></div>
+    <div class="tgs"><svg viewBox="0 0 128 128" role="img" aria-label="GitHub"><use href="#i-github"/></svg><b>GitHub</b></div>
   </div>
 </section>
 
 <section class="sec" id="projetos">
   <h2>Projetos</h2>
-  <p class="lead">O que estou construindo e publicando no GitHub.</p>
-  <div class="pj">
-    <span class="tag">Projeto</span>
-    <h3>GestãoManutenção</h3>
-    <p>Sistema de registro e gestão de manutenção industrial, com controle de estoque de peças. Nasceu de um problema real: sem rastreabilidade, manutenções e estoque viram compras desnecessárias e máquina parada.</p>
+  <p class="lead">Toque em um projeto para ver demonstração, imagens, funcionalidades e código.</p>
+  <div class="pgrid">
+    <article class="pcard">
+      <div class="th" style="background-image:url(poster.jpg)" role="img" aria-label="Tela do GestãoManutenção"></div>
+      <div class="bd">
+        <span class="tag">Projeto</span>
+        <h3>GestãoManutenção</h3>
+        <p>Sistema de registro e gestão de manutenção industrial, com controle de estoque de peças. Nasceu de um problema real: sem rastreabilidade, manutenções e estoque viram compras desnecessárias e máquina parada.</p>
+        <div class="tgs"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span></div>
+        <button type="button" class="btn gold" data-open="m-gm">Ver projeto</button>
+      </div>
+    </article>
+    <article class="pcard">
+      <div class="th" style="background-image:url(img/agenda-thumb.jpg);background-position:top" role="img" aria-label="Tela do app Agenda com Agente"></div>
+      <div class="bd">
+        <span class="tag">Projeto</span>
+        <h3>Agenda com Agente</h3>
+        <p>Organizador pessoal com um agente de IA que trabalha por mensagem: peço pelo Telegram ou pelo app e o compromisso aparece no dia certo, em manhã, tarde e noite.</p>
+        <div class="tgs"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Gemini</span></div>
+        <button type="button" class="btn gold" data-open="m-ag">Ver projeto</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<dialog class="modal" id="m-gm" aria-label="GestãoManutenção">
+  <div class="mh"><b>GestãoManutenção</b><button type="button" class="mx" data-close aria-label="Fechar">✕</button></div>
+  <div class="mb">
+    <p class="intro">Sistema de registro e gestão de manutenção industrial, com controle de estoque de peças. Nasceu de um problema real: sem rastreabilidade, manutenções e estoque viram compras desnecessárias e máquina parada.</p>
     <div class="bar"><a class="btn gold" href="https://frontend-gestao-manutencao.vercel.app">Abrir a demo</a><a class="btn" href="https://github.com/Jcarvasousa/gestao-manutencao-api"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
     <p class="cap">Dados fictícios. Login: demo / demo123 · o primeiro acesso pode levar até 1 min.</p>
-  </div>
-  <div class="pj">
-    <span class="tag">Projeto</span>
-    <h3>Agenda com Agente</h3>
-    <p>Organizador pessoal com um agente de IA que trabalha por mensagem. Peço pelo Telegram ou pelo app (&ldquo;adiciona academia amanhã às 7h&rdquo;) e o compromisso aparece no dia certo, dividido em manhã, tarde e noite. Rotinas fixas voltam zeradas todo dia, o agente manda três avisos por dia com o que ainda está pendente e propõe eventos a partir dos meus e-mails, que só entram na agenda depois do meu &ldquo;sim&rdquo;.</p>
-    <p>Python, FastAPI, PostgreSQL e Gemini, publicado no Railway. App instalável no celular (PWA). Feito com apoio do Claude Code, com testes automatizados para as regras da agenda.</p>
-    <div class="bar"><a class="btn" href="https://github.com/Jcarvasousa/agenda-agente"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
-    <p class="cap">Uso pessoal: o app é protegido por senha e o agente responde só ao meu Telegram.</p>
-  </div>
-  <div class="proj">
-<section class="sec" id="video">
+
+<section class="sec sub" id="video">
   <h2>Demonstração</h2>
   <p class="lead">O GestãoManutenção em um minuto, direto da demo no ar.</p>
   <div class="vid" id="video-slot">
@@ -223,7 +263,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
     </video>
     <button class="play" type="button" aria-label="Reproduzir vídeo"><i></i><span>Assistir demonstração · 1 min</span></button>
   </div>
-</section><section class="sec" id="funcionalidades">
+</section><section class="sec sub" id="funcionalidades">
   <h2>Funcionalidades</h2>
   <p class="lead">O que o sistema já faz.</p>
   <div class="rows">
@@ -233,7 +273,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
     <a class="row" href="https://frontend-gestao-manutencao.vercel.app"><code>/estoque</code><span>Entrada por compra e saída por consumo, com trava que bloqueia a Solicitação de Compra quando já há peças suficientes em estoque.</span><i class="ar">→</i></a>
     <a class="row" href="https://frontend-gestao-manutencao.vercel.app"><code>/concorrencia</code><span>Proteção contra saídas simultâneas, para evitar saldo negativo.</span><i class="ar">→</i></a>
   </div>
-</section><section class="sec" id="codigo">
+</section><section class="sec sub" id="codigo">
   <h2>Código aberto</h2>
   <p class="lead">Back-end e front-end do projeto, os dois no GitHub.</p>
   <div class="cards">
@@ -246,7 +286,7 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
       <div class="bd"><h3>frontend-gestao-manutencao</h3><p>Interface do sistema, publicada na Vercel. Dados fictícios, com login de demonstração.</p><div class="bt"><a class="btn sm" href="https://github.com/Jcarvasousa/frontend-gestao-manutencao">Ver código</a><a class="btn sm" href="https://frontend-gestao-manutencao.vercel.app">Abrir site ↗</a></div></div>
     </article>
   </div>
-</section><section class="sec" id="roadmap">
+</section><section class="sec sub" id="roadmap">
   <h2>Regras de negócio e stack</h2>
   <p class="lead">Como o sistema funciona por dentro e com o que ele é entregue.</p>
   <div class="tabs"><div role="tablist" aria-label="Roadmaps"><button role="tab" aria-selected="true" data-t="t1">Regras de negócio</button><button role="tab" aria-selected="false" data-t="t2">Stack</button></div></div>
@@ -265,8 +305,41 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
     </div>
   </div>
 </section>
+
   </div>
-</section>
+</dialog>
+
+<dialog class="modal" id="m-ag" aria-label="Agenda com Agente">
+  <div class="mh"><b>Agenda com Agente</b><button type="button" class="mx" data-close aria-label="Fechar">✕</button></div>
+  <div class="mb">
+    <p class="intro">Organizador pessoal com um agente de IA que trabalha por mensagem. Peço pelo Telegram ou pelo app (&ldquo;adiciona academia amanhã às 7h&rdquo;) e o compromisso aparece no dia certo. Rotinas fixas voltam zeradas todo dia, o agente manda três avisos por dia com o que ainda está pendente e propõe eventos a partir dos meus e-mails, que só entram na agenda depois do meu &ldquo;sim&rdquo;.</p>
+    <div class="bar"><a class="btn gold" href="https://github.com/Jcarvasousa/agenda-agente"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg>Ver no GitHub</a></div>
+    <p class="cap">Uso pessoal: o app é protegido por senha e o agente responde só ao meu Telegram.</p>
+    <section class="sec sub">
+      <h2>Telas</h2>
+      <p class="lead">O app instalado no celular (PWA).</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="img/agenda-1.jpg" alt="Dia da agenda com rotinas da manhã"><figcaption>O dia, dividido em manhã, tarde e noite</figcaption></figure>
+        <figure><img loading="lazy" src="img/agenda-2.jpg" alt="Rotinas da tarde e da noite e campo para pedir algo ao agente"><figcaption>Rotinas por período e o campo para falar com o agente</figcaption></figure>
+      </div>
+    </section>
+    <section class="sec sub">
+      <h2>Funcionalidades</h2>
+      <p class="lead">O que o agente e o app já fazem.</p>
+      <div class="rows static">
+        <div class="row"><code>agente</code><span>Cria, move e apaga compromissos por texto, no Telegram ou no app, e confirma o que foi feito.</span></div>
+        <div class="row"><code>rotina diária</code><span>Tarefas fixas por período (manhã, tarde e noite), com horário opcional, que voltam zeradas todo dia.</span></div>
+        <div class="row"><code>avisos</code><span>Três por dia (06:20, 13:00 e 18:00) com o que ainda está pendente naquele período.</span></div>
+        <div class="row"><code>e-mail</code><span>Lê o Gmail em modo somente leitura e propõe eventos; só entram na agenda depois da minha aprovação.</span></div>
+        <div class="row"><code>app instantâneo</code><span>Marcar como feito aparece na hora, com cache local e instalação na tela inicial do celular.</span></div>
+      </div>
+    </section>
+    <section class="sec sub">
+      <h2>Stack e entrega</h2>
+      <div class="tgs big"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Gemini</span><span>Telegram Bot API</span><span>PWA</span><span>Railway</span><span>Testes automatizados</span></div>
+    </section>
+  </div>
+</dialog>
 
 <section class="sec contact" id="contato">
   <h2>Vamos conversar</h2>
@@ -314,6 +387,18 @@ footer{margin-top:104px;border-top:1px solid var(--line);padding:28px 24px 40px;
   window.addEventListener('load',drawAll);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
   drawAll();
+
+  // janelas de detalhes dos projetos
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var m=document.getElementById(btn.dataset.open);
+      m.showModal();m.scrollTop=0;drawAll();requestAnimationFrame(drawAll);
+    });
+  });
+  document.querySelectorAll('dialog.modal').forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))m.close()});
+    m.addEventListener('close',function(){m.querySelectorAll('video').forEach(function(v){v.pause()})});
+  });
 })();
 </script>
 </body>
