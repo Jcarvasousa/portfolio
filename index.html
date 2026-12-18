@@ -9,6 +9,7 @@
 <meta name="claude:search" content="Site de apresentação de João Vitor, AI Engineering em formação. Fundo preto com detalhes dourados: hero com foto, stack com logos, vídeo de demonstração do projeto GestãoManutenção, funcionalidades, código aberto, roadmap do projeto, sobre e contato.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#000;--panel:#0a0a0a;--line:#1d1d1d;--line2:#2a2a2a;--text:#f2f2ee;--mute:#9a9a93;--gold:#d3aa62;--goldbtn:#cfa763;--font:"Geist","Segoe UI",system-ui,sans-serif;--mono:"Geist Mono",Consolas,monospace;color-scheme:dark}
@@ -158,6 +159,55 @@ body:has(dialog[open]){overflow:hidden}
 .shots figcaption{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
 .rows.static .row{grid-template-columns:220px 1fr}.rows.static .row:hover{background:transparent}
 @media (max-width:700px){.rows.static .row{grid-template-columns:1fr}.rows.static .row span{grid-row:auto}.mb{padding:20px 16px 32px}}
+
+/* ===== movimento (CSS/JS puros; só transform e opacity; respeita prefers-reduced-motion) ===== */
+:root{--out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+/* feedback imediato ao toque/clique (Doherty) */
+.btn:active,.tabs button:active,.mx:active{transform:scale(.97)}
+/* entrada do hero em cascata (stagger): primeira visita = momento raro, pode ser mais caprichado */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero .txt>*{animation:rise .5s var(--out) both}
+.hero .txt>:nth-child(2){animation-delay:60ms}.hero .txt>:nth-child(3){animation-delay:120ms}
+.hero .txt>:nth-child(4){animation-delay:180ms}.hero .txt>:nth-child(5){animation-delay:240ms}
+.hero .txt>:nth-child(6){animation-delay:300ms}.hero .txt>:nth-child(7){animation-delay:360ms}
+.hero .pic{animation:rise .6s .15s var(--out) both}
+/* revelar ao rolar, em cascata (só com JS; sem JS tudo aparece normal) */
+.js .rv{opacity:0;transform:translateY(14px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .45s var(--out),transform .45s var(--out);transition-delay:calc(var(--i,0)*55ms)}
+@media print{.js .rv{opacity:1!important;transform:none!important}}
+/* cartões: elevação no hover (só com mouse), usando a propriedade translate para não brigar com o reveal */
+@media (hover:hover){
+  .pcard,.edu article{transition:translate .2s var(--out),border-color .2s,box-shadow .2s}
+  .pcard:hover,.edu article:hover{translate:0 -3px;border-color:var(--gold);box-shadow:0 16px 32px -18px rgba(211,170,98,.3)}
+}
+/* botão ímã: só o botão principal do hero, só com mouse */
+.btn.mag{transition:border-color .15s,background .15s,transform .15s,translate .25s var(--out)}
+.btn.mag{translate:var(--mx,0px) var(--my,0px)}
+/* play do vídeo: encaixe com mola */
+.vid .play i{transition:transform .28s var(--spring)}
+/* abas: indicador que desliza (a frente sai primeiro, o resto acompanha) */
+.tabs div{position:relative}
+.tabs button{position:relative;z-index:1;transition:color .2s}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:5px;background:var(--text);z-index:0;pointer-events:none}
+.tabs.has-ind button[aria-selected=true]{background:transparent}
+/* árvore do roadmap: nós entram em cascata ao trocar de aba */
+@keyframes nodein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tree.swap .node,.tree.swap .core{animation:nodein .3s var(--out) both;animation-delay:calc(var(--n,0)*30ms)}
+/* janela de detalhes: nasce do botão que abriu e volta para ele */
+@keyframes popin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes popout{from{opacity:1;transform:none}to{opacity:0;transform:scale(.92)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+dialog.modal[open]{animation:popin .24s var(--out)}
+dialog.modal[open]::backdrop{animation:fadein .24s ease-out}
+dialog.modal.closing{animation:popout .16s ease-in forwards}
+dialog.modal.closing::backdrop{animation:fadeout .16s ease-in forwards}
+/* peça final: um único pulso suave no botão de e-mail ao chegar no contato (fim marcante) */
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(211,170,98,.45)}100%{box-shadow:0 0 0 14px rgba(211,170,98,0)}}
+.contact .bar.in .btn.gold{animation:ring 1.1s .6s 1 ease-out}
+/* alvos de toque maiores (Fitts): 44px no celular */
+.top nav a{padding:12px 4px}
+@media (pointer:coarse){.btn.sm{min-height:44px}.mx{width:44px;height:44px}.tabs button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -388,17 +438,102 @@ body:has(dialog[open]){overflow:hidden}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawAll);
   drawAll();
 
-  // janelas de detalhes dos projetos
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // abas: indicador deslizante + nós em cascata
+  var tabs=document.querySelector('.tabs'),tl=tabs&&tabs.querySelector('[role=tablist]'),ind;
+  function tabBox(b){return {x:b.offsetLeft,w:b.offsetWidth}}
+  function placeInd(anim){
+    var cur=tl.querySelector('[aria-selected=true]'),to=tabBox(cur);
+    if(!anim||reduce||!ind.getAnimations){ind.style.width=to.w+'px';ind.style.transform='translateX('+to.x+'px)';return}
+    var r=ind.getBoundingClientRect(),t0=tl.getBoundingClientRect(),from={x:r.left-t0.left-tl.clientLeft,w:r.width};
+    if(!from.w){from=to}
+    var lo=Math.min(from.x,to.x),span=Math.max(from.x+from.w,to.x+to.w)-lo;
+    ind.getAnimations().forEach(function(a){a.cancel()});
+    ind.style.width=to.w+'px';ind.style.transform='translateX('+to.x+'px)';
+    ind.animate([
+      {transform:'translateX('+from.x+'px)',width:from.w+'px'},
+      {offset:.45,transform:'translateX('+lo+'px)',width:span+'px'},
+      {transform:'translateX('+to.x+'px)',width:to.w+'px'}
+    ],{duration:320,easing:'cubic-bezier(.3,.7,.3,1)'});
+  }
+  if(tl){
+    ind=document.createElement('span');ind.className='ind';ind.setAttribute('aria-hidden','true');
+    tl.insertBefore(ind,tl.firstChild);tabs.classList.add('has-ind');
+    function initInd(){placeInd(false)}
+    initInd();window.addEventListener('load',initInd);window.addEventListener('resize',initInd);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(initInd);
+    tl.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        placeInd(true);
+        var t=document.getElementById(btn.dataset.t);
+        if(!t||reduce)return;
+        t.classList.remove('swap');
+        t.querySelectorAll('.node,.core').forEach(function(n,i){n.style.setProperty('--n',Math.min(i,8))});
+        void t.offsetWidth;t.classList.add('swap');
+        setTimeout(function(){t.classList.remove('swap')},900);
+      });
+    });
+  }
+
+  // janelas de detalhes: crescem a partir do botão (origem do toque) e voltam para ele
+  var origin={};
+  function setOrigin(m,btn){
+    var b=btn.getBoundingClientRect(),r=m.getBoundingClientRect();
+    m.style.transformOrigin=(b.left+b.width/2-r.left)+'px '+(b.top+b.height/2-r.top)+'px';
+  }
+  function closeModal(m){
+    if(!m.open||m.classList.contains('closing'))return;
+    if(reduce){m.close();return}
+    var done=false;
+    function fin(){if(done)return;done=true;m.classList.remove('closing');m.close()}
+    m.classList.add('closing');
+    m.addEventListener('animationend',function h(e){if(e.target===m){m.removeEventListener('animationend',h);fin()}});
+    setTimeout(fin,260);
+  }
   document.querySelectorAll('[data-open]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var m=document.getElementById(btn.dataset.open);
+      m.classList.remove('closing');
       m.showModal();m.scrollTop=0;drawAll();requestAnimationFrame(drawAll);
+      setOrigin(m,btn);origin[m.id]=btn;
     });
   });
   document.querySelectorAll('dialog.modal').forEach(function(m){
-    m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))m.close()});
-    m.addEventListener('close',function(){m.querySelectorAll('video').forEach(function(v){v.pause()})});
+    m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]')){if(origin[m.id])setOrigin(m,origin[m.id]);closeModal(m)}});
+    m.addEventListener('cancel',function(e){e.preventDefault();if(origin[m.id])setOrigin(m,origin[m.id]);closeModal(m)});
+    m.addEventListener('close',function(){m.querySelectorAll('video').forEach(function(v){v.pause()});if(origin[m.id])origin[m.id].focus({preventScroll:true})});
   });
+
+  // revelar ao rolar, em cascata (só transform/opacity; sem IntersectionObserver tudo já aparece)
+  if(!reduce&&'IntersectionObserver' in window){
+    var groups=['#sobre h2','#sobre .about p','#sobre .edu article','#stack h2','#stack .lead','#stack .stack>*',
+      '#projetos h2','#projetos .lead','#projetos .pgrid .pcard','#contato h2','#contato .lead','#contato .mail','#contato .bar'];
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        io.unobserve(e.target);e.target.classList.add('in');
+        setTimeout(function(){e.target.classList.remove('rv')},900);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    groups.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--i',Math.min(i,5));io.observe(el)});
+    });
+  }
+
+  // botão ímã: só o CTA principal, só com mouse e sem "menos movimento"
+  var mag=document.querySelector('.hero .btn.gold');
+  if(mag&&!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    mag.classList.add('mag');
+    var pad=70,k=.25,max=8;
+    function clamp(v){return Math.max(-max,Math.min(max,v))}
+    window.addEventListener('mousemove',function(e){
+      var r=mag.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      var near=e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad;
+      mag.style.setProperty('--mx',near?clamp((e.clientX-cx)*k)+'px':'0px');
+      mag.style.setProperty('--my',near?clamp((e.clientY-cy)*k)+'px':'0px');
+    },{passive:true});
+  }
 })();
 </script>
 </body>
