@@ -271,6 +271,52 @@ footer{text-align:left;padding:32px 24px 44px}
 .ft-top{border:1px solid var(--line2)}
 @media (pointer:coarse){.ln a,.mail{display:inline-flex;align-items:center;min-height:44px}.brand{position:relative}.brand::after{content:"";position:absolute;inset:-6px}}
 @media (max-width:560px){.ft{flex-direction:column;align-items:flex-start}.ft-links{margin-left:-12px}}
+
+/* ===== abas dos diálogos, carrossel, fluxo animado ===== */
+.dtw{display:flex;justify-content:center;margin-top:30px}
+.dt{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.dt::-webkit-scrollbar{display:none}
+.dt button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:500 14.5px var(--font);cursor:pointer;white-space:nowrap;transition:color .15s,background-color .2s}
+.dt button:hover{color:var(--text)}
+.dt button[aria-selected=true]{background:var(--text);color:var(--bg)}
+.dt button:focus-visible,.car-b:focus-visible,.car-dots button:focus-visible,.car-track:focus-visible,.dp:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (pointer:coarse){.dt button{min-height:44px}}
+@media (max-width:700px){.dt{flex-wrap:wrap;justify-content:center;border-radius:24px;overflow:visible;gap:2px}.dt button{padding:0 12px;font-size:14px}}
+.dp{outline:0}.dp[hidden]{display:none}
+.dp:not([hidden]){animation:rise .22s var(--out) both}
+.dp .sec.sub:first-child{padding-top:34px}
+.car{max-width:760px;margin:30px auto 0}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.car-s{align-self:flex-start;flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.car-s img{display:block;max-width:100%;max-height:min(72vh,640px);width:auto;height:auto;border-radius:18px;border:1px solid var(--line2);background:#000}
+.car-s figcaption{color:var(--mute);font-size:14px;text-align:center;max-width:46ch}
+.car-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.car-b{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer;transition:border-color .15s}
+.car-b:hover{border-color:var(--gold)}.car-b:disabled{opacity:.35;cursor:default}
+.car-dots{display:flex;gap:2px}
+.car-dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
+.car-dots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--line2);transition:background-color .2s,transform .2s var(--out)}
+.car-dots button[aria-current=true]::after{background:var(--gold);transform:scale(1.25)}
+.flow{list-style:none;margin:30px auto 0;padding:0;display:flex;align-items:stretch;justify-content:center;max-width:960px}
+.flow .fn{position:relative;flex:1 1 0;min-width:0;padding:14px 10px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);text-align:center;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.flow .fn b{font-weight:600;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.flow .fn small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.flow .fn::after{content:"";position:absolute;inset:-1px;border:1px solid var(--gold);border-radius:14px;opacity:0;pointer-events:none;animation:nodeglow 5.2s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i)*.8s)}
+.flow .fl{position:relative;flex:0 0 40px;align-self:center;height:2px;background:var(--line2)}
+.flow .fl::before{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--line2);border-right:0}
+.flow .fl::after{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:0;animation:pulsex 5.2s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i)*.8s + .1s)}
+.flow+.flow{margin-top:18px}
+@keyframes pulsex{0%{opacity:0;transform:translateX(0)}3%{opacity:1}13%{opacity:1}15%{opacity:0;transform:translateX(32px)}100%{opacity:0;transform:translateX(32px)}}
+@keyframes pulsey{0%{opacity:0;transform:translateY(0)}3%{opacity:1}13%{opacity:1}15%{opacity:0;transform:translateY(20px)}100%{opacity:0;transform:translateY(20px)}}
+@keyframes nodeglow{0%{opacity:0}3%{opacity:.9}14%{opacity:.9}22%{opacity:0}100%{opacity:0}}
+@media (max-width:700px){
+  .flow{flex-direction:column;align-items:center}.flow .fn{width:100%;max-width:340px;flex:none}
+  .flow .fl{flex:0 0 28px;width:2px;height:28px}.flow .fl::before{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--line2);border-bottom:0}
+  .flow .fl::after{left:-3px;top:0;animation-name:pulsey}
+}
+@media (prefers-reduced-motion:reduce){.flow .fl::after,.flow .fn::after,.dp:not([hidden]){animation:none!important}.flow .fl::after{display:none}}
+.pcard{cursor:pointer}.pcard .btn[data-open]{position:static}.pcard .btn[data-open]:active,.pcard .btn[data-open]:hover{transform:none}.pcard .btn[data-open]::after{content:"";position:absolute;inset:0;z-index:1}
+.pcard{position:relative}.pcard:has(.btn:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
 /* demo interativa do agente: conversa estilo Telegram + réplica do app */
 @font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Nunito";src:url(assets/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
@@ -298,8 +344,7 @@ footer{text-align:left;padding:32px 24px 44px}
 .ttyp i:nth-child(2){animation-delay:.15s}.ttyp i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 .tlog .tb,.tlog .ttyp{animation:rise .28s var(--out) both}
-.tchips{display:flex;gap:7px;padding:4px 12px 10px;overflow-x:auto;scrollbar-width:none;flex:none}
-.tchips::-webkit-scrollbar{display:none}
+.tchips{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px 10px;flex:none}
 .tchips button{flex:none;min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid #3a3358;background:transparent;color:#d5dcff;font:500 14px var(--font);cursor:pointer;transition:border-color .15s,background .15s}
 .tchips button:hover{border-color:#8b97ff;background:rgba(255,255,255,.05)}
 .tform{display:flex;gap:8px;padding:10px 12px;background:#1d1830;border-top:1px solid #2a2540;flex:none}
@@ -466,8 +511,8 @@ footer{text-align:left;padding:32px 24px 44px}
     <p class="intro" data-en="Maintenance logging and management system for industrial plants, with spare-parts inventory control. It was born from a real problem: without traceability, maintenance and stock turn into unnecessary purchases and idle machines.">Sistema de registro e gestão de manutenção industrial, com controle de estoque de peças. Nasceu de um problema real: sem rastreabilidade, manutenções e estoque viram compras desnecessárias e máquina parada.</p>
     <div class="bar"><a class="btn gold" href="https://frontend-gestao-manutencao.vercel.app" data-en="Open the demo">Abrir a demo</a><a class="btn" href="https://github.com/Jcarvasousa/gestao-manutencao-api"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg><span data-en="View on GitHub">Ver no GitHub</span></a></div>
     <p class="cap" data-en="Sample data. Login: demo / demo123 · the first access can take up to 1 min.">Dados fictícios. Login: demo / demo123 · o primeiro acesso pode levar até 1 min.</p>
-
-<section class="sec sub" id="video">
+    <div class="dtw"><div class="dt" role="tablist" aria-label="Seções do projeto"><button type="button" role="tab" id="gm-t0" aria-controls="gm-p0" aria-selected="true" tabindex="0" data-en="Demo">Demonstração</button><button type="button" role="tab" id="gm-t1" aria-controls="gm-p1" aria-selected="false" tabindex="-1" data-en="Features">Funcionalidades</button><button type="button" role="tab" id="gm-t2" aria-controls="gm-p2" aria-selected="false" tabindex="-1" data-en="Rules and stack">Regras e stack</button><button type="button" role="tab" id="gm-t3" aria-controls="gm-p3" aria-selected="false" tabindex="-1" data-en="Code">Código</button></div></div>
+    <div class="dp" role="tabpanel" id="gm-p0" aria-labelledby="gm-t0" tabindex="0"><section class="sec sub" id="video">
   <h2 data-en="Demo">Demonstração</h2>
   <p class="lead" data-en="GestãoManutenção in one minute, straight from the live demo.">O GestãoManutenção em um minuto, direto da demo no ar.</p>
   <div class="vid" id="video-slot">
@@ -477,7 +522,8 @@ footer{text-align:left;padding:32px 24px 44px}
     </video>
     <button class="play" type="button" aria-label="Reproduzir vídeo" data-en-aria="Play video"><i></i><span data-en="Watch the demo · 1 min">Assistir demonstração · 1 min</span></button>
   </div>
-</section><section class="sec sub" id="funcionalidades">
+</section></div>
+    <div class="dp" role="tabpanel" id="gm-p1" aria-labelledby="gm-t1" tabindex="0" hidden><section class="sec sub" id="funcionalidades">
   <h2 data-en="Features">Funcionalidades</h2>
   <p class="lead" data-en="What the system already does.">O que o sistema já faz.</p>
   <div class="rows">
@@ -487,20 +533,8 @@ footer{text-align:left;padding:32px 24px 44px}
     <a class="row" href="https://frontend-gestao-manutencao.vercel.app"><code>/estoque</code><span data-en="Stock in by purchase and out by consumption, with a lock that blocks the Purchase Request when there are already enough parts in stock.">Entrada por compra e saída por consumo, com trava que bloqueia a Solicitação de Compra quando já há peças suficientes em estoque.</span><i class="ar">→</i></a>
     <a class="row" href="https://frontend-gestao-manutencao.vercel.app"><code>/concorrencia</code><span data-en="Protection against simultaneous withdrawals, to avoid negative balance.">Proteção contra saídas simultâneas, para evitar saldo negativo.</span><i class="ar">→</i></a>
   </div>
-</section><section class="sec sub" id="codigo">
-  <h2 data-en="Open source">Código aberto</h2>
-  <p class="lead" data-en="The project's back end and front end, both on GitHub.">Back-end e front-end do projeto, os dois no GitHub.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="thumb"><b>gestao-manutencao-api</b><small data-en="Back end · REST API">Back-end · API REST</small><div class="ic"><svg viewBox="0 0 128 128" aria-label="Java" role="img"><use href="#i-java"/></svg><svg viewBox="0 0 128 128" aria-label="PostgreSQL" role="img"><use href="#i-postgresql"/></svg><svg viewBox="0 0 128 128" aria-label="Git" role="img"><use href="#i-git"/></svg></div></div>
-      <div class="bd"><h3>gestao-manutencao-api</h3><p data-en="Java, Spring Boot, Spring Data JPA, PostgreSQL and Maven. CI/CD with GitHub Actions and deploy to Railway only after CI passes.">Java, Spring Boot, Spring Data JPA, PostgreSQL e Maven. CI/CD com GitHub Actions e deploy no Railway só depois que o CI passa.</p><div class="bt"><a class="btn sm" href="https://github.com/Jcarvasousa/gestao-manutencao-api" data-en="View code">Ver código</a></div></div>
-    </article>
-    <article class="card">
-      <div class="thumb"><b>frontend-gestao-manutencao</b><small data-en="Front end · live demo">Front-end · demo online</small><div class="ic"><svg viewBox="0 0 128 128" aria-label="Git" role="img"><use href="#i-git"/></svg><svg viewBox="0 0 128 128" aria-label="GitHub" role="img"><use href="#i-github"/></svg></div></div>
-      <div class="bd"><h3>frontend-gestao-manutencao</h3><p data-en="The system's interface, deployed on Vercel. Sample data, with a demo login.">Interface do sistema, publicada na Vercel. Dados fictícios, com login de demonstração.</p><div class="bt"><a class="btn sm" href="https://github.com/Jcarvasousa/frontend-gestao-manutencao" data-en="View code">Ver código</a><a class="btn sm" href="https://frontend-gestao-manutencao.vercel.app" data-en="Open site ↗">Abrir site ↗</a></div></div>
-    </article>
-  </div>
-</section><section class="sec sub" id="roadmap">
+</section></div>
+    <div class="dp" role="tabpanel" id="gm-p2" aria-labelledby="gm-t2" tabindex="0" hidden><section class="sec sub" id="roadmap">
   <h2 data-en="Business rules and stack">Regras de negócio e stack</h2>
   <p class="lead" data-en="How the system works inside and what it is delivered with.">Como o sistema funciona por dentro e com o que ele é entregue.</p>
   <div class="tabs"><div role="tablist" aria-label="Roadmaps"><button role="tab" aria-selected="true" data-t="t1" data-en="Business rules">Regras de negócio</button><button role="tab" aria-selected="false" data-t="t2">Stack</button></div></div>
@@ -518,8 +552,25 @@ footer{text-align:left;padding:32px 24px 44px}
       <div class="col r"><div class="node">Maven</div><div class="node">GitHub Actions (CI/CD)</div><div class="node">Railway (back-end)</div><div class="node">Vercel (front-end)</div></div>
     </div>
   </div>
-</section>
-
+</section><section class="sec sub"><h2 data-en="Architecture and delivery">Arquitetura e entrega</h2>
+      <p class="lead" data-en="How the system runs and how a change reaches production.">Como o sistema roda e como uma mudança chega à produção.</p>
+      <ol class="flow" aria-label="Fluxo de execução" data-en-aria="Runtime flow"><li class="fn" style="--i:0"><b>Front-end</b><small>Vercel</small></li><li class="fl" style="--i:0" aria-hidden="true"></li><li class="fn" style="--i:1"><b data-en="Spring Boot API">API Spring Boot</b><small>Railway</small></li><li class="fl" style="--i:1" aria-hidden="true"></li><li class="fn" style="--i:2"><b>PostgreSQL</b><small data-en="maintenance and stock data">dados de manutenção e estoque</small></li></ol>
+      <ol class="flow" aria-label="Fluxo de entrega" data-en-aria="Delivery flow"><li class="fn" style="--i:0"><b>GitHub</b><small data-en="push to the repository">push no repositório</small></li><li class="fl" style="--i:0" aria-hidden="true"></li><li class="fn" style="--i:1"><b>GitHub Actions</b><small data-en="CI runs the build and tests">o CI roda build e testes</small></li><li class="fl" style="--i:1" aria-hidden="true"></li><li class="fn" style="--i:2"><b data-en="Deploy on Railway">Deploy na Railway</b><small data-en="only after CI passes">só depois que o CI passa</small></li></ol>
+    </section></div>
+    <div class="dp" role="tabpanel" id="gm-p3" aria-labelledby="gm-t3" tabindex="0" hidden><section class="sec sub" id="codigo">
+  <h2 data-en="Open source">Código aberto</h2>
+  <p class="lead" data-en="The project's back end and front end, both on GitHub.">Back-end e front-end do projeto, os dois no GitHub.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="thumb"><b>gestao-manutencao-api</b><small data-en="Back end · REST API">Back-end · API REST</small><div class="ic"><svg viewBox="0 0 128 128" aria-label="Java" role="img"><use href="#i-java"/></svg><svg viewBox="0 0 128 128" aria-label="PostgreSQL" role="img"><use href="#i-postgresql"/></svg><svg viewBox="0 0 128 128" aria-label="Git" role="img"><use href="#i-git"/></svg></div></div>
+      <div class="bd"><h3>gestao-manutencao-api</h3><p data-en="Java, Spring Boot, Spring Data JPA, PostgreSQL and Maven. CI/CD with GitHub Actions and deploy to Railway only after CI passes.">Java, Spring Boot, Spring Data JPA, PostgreSQL e Maven. CI/CD com GitHub Actions e deploy no Railway só depois que o CI passa.</p><div class="bt"><a class="btn sm" href="https://github.com/Jcarvasousa/gestao-manutencao-api" data-en="View code">Ver código</a></div></div>
+    </article>
+    <article class="card">
+      <div class="thumb"><b>frontend-gestao-manutencao</b><small data-en="Front end · live demo">Front-end · demo online</small><div class="ic"><svg viewBox="0 0 128 128" aria-label="Git" role="img"><use href="#i-git"/></svg><svg viewBox="0 0 128 128" aria-label="GitHub" role="img"><use href="#i-github"/></svg></div></div>
+      <div class="bd"><h3>frontend-gestao-manutencao</h3><p data-en="The system's interface, deployed on Vercel. Sample data, with a demo login.">Interface do sistema, publicada na Vercel. Dados fictícios, com login de demonstração.</p><div class="bt"><a class="btn sm" href="https://github.com/Jcarvasousa/frontend-gestao-manutencao" data-en="View code">Ver código</a><a class="btn sm" href="https://frontend-gestao-manutencao.vercel.app" data-en="Open site ↗">Abrir site ↗</a></div></div>
+    </article>
+  </div>
+</section></div>
   </div>
 </dialog>
 
@@ -529,7 +580,8 @@ footer{text-align:left;padding:32px 24px 44px}
     <p class="intro" data-en="Personal organizer with an AI agent that works by message. I ask on Telegram or in the app (&amp;ldquo;add gym tomorrow at 7am&amp;rdquo;) and the appointment appears on the right day. Fixed routines come back reset every day, the agent sends three notices a day with what is still pending, and it suggests events from my e-mails, which only enter the calendar after my &amp;ldquo;yes&amp;rdquo;.">Organizador pessoal com um agente de IA que trabalha por mensagem. Peço pelo Telegram ou pelo app (&ldquo;adiciona academia amanhã às 7h&rdquo;) e o compromisso aparece no dia certo. Rotinas fixas voltam zeradas todo dia, o agente manda três avisos por dia com o que ainda está pendente e propõe eventos a partir dos meus e-mails, que só entram na agenda depois do meu &ldquo;sim&rdquo;.</p>
     <div class="bar"><a class="btn gold" href="https://github.com/Jcarvasousa/agenda-agente"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg><span data-en="View on GitHub">Ver no GitHub</span></a></div>
     <p class="cap" data-en="Personal use: the app is password-protected and the agent only answers my Telegram.">Uso pessoal: o app é protegido por senha e o agente responde só ao meu Telegram.</p>
-    <section class="sec sub" id="demo-sec">
+    <div class="dtw"><div class="dt" role="tablist" aria-label="Seções do projeto"><button type="button" role="tab" id="ag-t0" aria-controls="ag-p0" aria-selected="true" tabindex="0" data-en="Agent demo">Demo do agente</button><button type="button" role="tab" id="ag-t1" aria-controls="ag-p1" aria-selected="false" tabindex="-1" data-en="Screens">Telas</button><button type="button" role="tab" id="ag-t2" aria-controls="ag-p2" aria-selected="false" tabindex="-1" data-en="Features">Funcionalidades</button><button type="button" role="tab" id="ag-t3" aria-controls="ag-p3" aria-selected="false" tabindex="-1" data-en="Stack and architecture">Stack e arquitetura</button></div></div>
+    <div class="dp" role="tabpanel" id="ag-p0" aria-labelledby="ag-t0" tabindex="0"><section class="sec sub" id="demo-sec">
       <h2 data-en="Try the agent">Experimente o agente</h2>
       <p class="lead" data-en="Type in your own words or use the app next to it: tap the circle to complete, the days to browse, ✎ to edit and + to create. Only events coming from e-mail wait for approval.">Escreva do seu jeito ou use o app ao lado: toque na bolinha para concluir, nos dias para navegar, no ✎ para editar e no + para criar. Só eventos vindos do e-mail esperam aprovação.</p>
       <div class="demo" id="demo">
@@ -548,15 +600,19 @@ footer{text-align:left;padding:32px 24px 44px}
         </div>
       </div>
       <p class="dnote" data-en="Browser simulation, no AI and no server: the agent understands title, day and time by rules. The real project runs on Telegram and in the app, with Gemini interpreting the text.">Simulação no navegador, sem IA e sem servidor: aqui o agente entende título, dia e horário por regras. O projeto real roda pelo Telegram e pelo app, com o Gemini interpretando o texto.</p>
-    </section>
-    <section class="sec sub">
+    </section></div>
+    <div class="dp" role="tabpanel" id="ag-p1" aria-labelledby="ag-t1" tabindex="0" hidden><section class="sec sub">
       <h2 data-en="Screens">Telas</h2>
-      <p class="lead" data-en="The app installed on the phone (PWA).">O app instalado no celular (PWA).</p>
-      <div class="shots one">
-        <figure><img loading="lazy" src="img/agenda-juntas.jpg" alt="Tela completa do app Agenda com Agente (calendário, manhã, tarde e noite) e conversa com o bot no Telegram propondo um evento a partir de um e-mail" data-en-alt="Full screen of the Agenda com Agente app (calendar, morning, afternoon and evening) and the Telegram bot chat proposing an event from an e-mail"><figcaption data-en="The app with the day in morning, afternoon and evening, and the agent proposing an event from an e-mail">O app com o dia em manhã, tarde e noite, e o agente propondo um evento a partir de um e-mail</figcaption></figure>
+      <p class="lead" data-en="The app installed on the phone (PWA) and the agent on Telegram. Swipe or use the arrows." >O app instalado no celular (PWA) e o agente no Telegram. Deslize ou use as setas.</p>
+      <div class="car" role="region" aria-roledescription="carousel" aria-label="Telas do projeto" data-en-aria="Project screens">
+        <div class="car-track" tabindex="0">
+          <figure class="car-s" role="group" aria-roledescription="slide" aria-label="1 / 2"><img loading="lazy" width="556" height="1368" src="img/agenda-app.jpg" alt="App Agenda com Agente no celular: calendário da semana e o dia dividido em manhã, tarde e noite, com a barra para pedir algo ao agente" data-en-alt="Agenda com Agente app on the phone: the week calendar and the day split into morning, afternoon and evening, with the bar to ask the agent for something"><figcaption data-en="The app with the day in morning, afternoon and evening, and the bar to ask the agent">O app com o dia em manhã, tarde e noite e a barra para pedir ao agente</figcaption></figure>
+          <figure class="car-s" role="group" aria-roledescription="slide" aria-label="2 / 2"><img loading="lazy" width="688" height="320" src="img/agenda-chat.jpg" alt="Conversa no Telegram: o agente propõe um evento achado no e-mail e pergunta se deve adicionar; a resposta foi não e o agente ignorou" data-en-alt="Telegram chat: the agent proposes an event found in an e-mail and asks whether to add it; the answer was no and the agent ignored it"><figcaption data-en="The agent proposing an event found in an e-mail and asking before adding it">O agente propondo um evento achado no e-mail e perguntando antes de adicionar</figcaption></figure>
+        </div>
+        <div class="car-ctl"><button type="button" class="car-b" data-d="-1" aria-label="Tela anterior" data-en-aria="Previous screen">‹</button><div class="car-dots"><button type="button" aria-label="Tela 1" data-en-aria="Screen 1"></button><button type="button" aria-label="Tela 2" data-en-aria="Screen 2"></button></div><button type="button" class="car-b" data-d="1" aria-label="Próxima tela" data-en-aria="Next screen">›</button></div>
       </div>
-    </section>
-    <section class="sec sub">
+    </section></div>
+    <div class="dp" role="tabpanel" id="ag-p2" aria-labelledby="ag-t2" tabindex="0" hidden><section class="sec sub">
       <h2 data-en="Features">Funcionalidades</h2>
       <p class="lead" data-en="What the agent and the app already do.">O que o agente e o app já fazem.</p>
       <div class="rows static">
@@ -566,11 +622,14 @@ footer{text-align:left;padding:32px 24px 44px}
         <div class="row"><code>e-mail</code><span data-en="Reads Gmail in read-only mode and proposes events; they only enter the calendar after my approval.">Lê o Gmail em modo somente leitura e propõe eventos; só entram na agenda depois da minha aprovação.</span></div>
         <div class="row"><code data-en="instant app">app instantâneo</code><span data-en="Marking as done shows up instantly, with local cache and installation on the phone's home screen.">Marcar como feito aparece na hora, com cache local e instalação na tela inicial do celular.</span></div>
       </div>
-    </section>
-    <section class="sec sub">
+    </section></div>
+    <div class="dp" role="tabpanel" id="ag-p3" aria-labelledby="ag-t3" tabindex="0" hidden><section class="sec sub"><h2 data-en="Architecture">Arquitetura</h2>
+      <p class="lead" data-en="How a message becomes an appointment.">Como uma mensagem vira um compromisso.</p>
+      <ol class="flow" aria-label="Fluxo de uma mensagem" data-en-aria="Flow of a message"><li class="fn" style="--i:0"><b data-en="Telegram or app">Telegram ou app</b><small data-en="the request, in text">o pedido, em texto</small></li><li class="fl" style="--i:0" aria-hidden="true"></li><li class="fn" style="--i:1"><b>FastAPI</b><small data-en="API on Railway">API na Railway</small></li><li class="fl" style="--i:1" aria-hidden="true"></li><li class="fn" style="--i:2"><b>Gemini</b><small data-en="interprets the text">interpreta o texto</small></li><li class="fl" style="--i:2" aria-hidden="true"></li><li class="fn" style="--i:3"><b data-en="Calendar and e-mail">Agenda e e-mail</b><small data-en="create, move, delete · Gmail read-only">cria, move, apaga · Gmail só leitura</small></li><li class="fl" style="--i:3" aria-hidden="true"></li><li class="fn" style="--i:4"><b>PostgreSQL</b><small data-en="stores the calendar">guarda a agenda</small></li></ol>
+    </section><section class="sec sub">
       <h2 data-en="Stack and delivery">Stack e entrega</h2>
       <div class="tgs big"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Gemini</span><span>Telegram Bot API</span><span>PWA</span><span>Railway</span><span data-en="Automated tests">Testes automatizados</span></div>
-    </section>
+    </section></div>
   </div>
 </dialog>
 
@@ -672,7 +731,39 @@ footer{text-align:left;padding:32px 24px 44px}
     });
   }
 
-  // janelas de detalhes: crescem a partir do botão (origem do toque) e voltam para ele
+
+  // abas dos diálogos + carrossel de telas
+  document.querySelectorAll('.dt').forEach(function(tl){
+    var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+    function show(t,user){
+      tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+      tl.closest('dialog').querySelectorAll('video').forEach(function(v){v.pause()});
+      if(user){t.focus();t.scrollIntoView({inline:'nearest',block:'nearest'})}
+      drawAll();requestAnimationFrame(function(){drawAll();window.dispatchEvent(new Event('resize'))});
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){show(t,false)});
+      t.addEventListener('keydown',function(e){
+        var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+        if(j<0)return;e.preventDefault();show(tabs[(j+tabs.length)%tabs.length],true);
+      });
+    });
+    tl.__reset=function(){show(tabs[0],false)};
+  });
+  document.querySelectorAll('.car').forEach(function(c){
+    var tr=c.querySelector('.car-track'),sl=[].slice.call(tr.children),dots=[].slice.call(c.querySelectorAll('.car-dots button')),bp=c.querySelector('[data-d="-1"]'),bn=c.querySelector('[data-d="1"]'),raf=0;
+    function idx(){return Math.max(0,Math.min(sl.length-1,Math.round(tr.scrollLeft/(tr.clientWidth||1))))}
+    function upd(){var i=idx();tr.style.height=sl[i].offsetHeight+'px';dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});bp.disabled=i===0;bn.disabled=i===sl.length-1}
+    function go(i){i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:reduce?'auto':'smooth'})}
+    tr.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)});
+    bp.addEventListener('click',function(){go(idx()-1)});bn.addEventListener('click',function(){go(idx()+1)});
+    dots.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
+    c.querySelectorAll('img').forEach(function(im){im.addEventListener('load',upd)});
+    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+    window.addEventListener('resize',upd);upd();
+  });
+
+  // janelas de detalhes: crescem a partir do card (origem do toque) e voltam para ele
   var origin={};
   function setOrigin(m,btn){
     var b=btn.getBoundingClientRect(),r=m.getBoundingClientRect();
@@ -689,10 +780,11 @@ footer{text-align:left;padding:32px 24px 44px}
   }
   document.querySelectorAll('[data-open]').forEach(function(btn){
     btn.addEventListener('click',function(){
-      var m=document.getElementById(btn.dataset.open);
+      var m=document.getElementById(btn.dataset.open),src=btn.closest('.pcard')||btn;
       m.classList.remove('closing');
+      m.querySelectorAll('.dt').forEach(function(t){t.__reset()});
       m.showModal();m.scrollTop=0;drawAll();requestAnimationFrame(drawAll);
-      setOrigin(m,btn);origin[m.id]=btn;
+      setOrigin(m,src);origin[m.id]=src;
     });
   });
   document.querySelectorAll('dialog.modal').forEach(function(m){
