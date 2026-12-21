@@ -1248,8 +1248,11 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
 
   function fitMonth(){
     var pm=pmain.querySelector('.pmonth');if(!pm)return;
-    pm.textContent=T.mon(sel);
-    if(pm.scrollWidth>pm.clientWidth)pm.textContent=T.mon(sel,true);
+    function fits(){var r=document.createRange();r.selectNodeContents(pm);return r.getBoundingClientRect().width<=pm.getBoundingClientRect().width-1}
+    pm.style.fontSize='';pm.textContent=T.mon(sel);
+    var base=parseFloat(getComputedStyle(pm).fontSize);
+    for(var k=0.94;!fits()&&k>=0.87;k-=0.035)pm.style.fontSize=(base*k)+'px';
+    if(!fits()){pm.style.fontSize='';pm.textContent=T.mon(sel,true)}
   }
   window.addEventListener('resize',fitMonth);
   if(window.ResizeObserver)new ResizeObserver(fitMonth).observe(phone);
