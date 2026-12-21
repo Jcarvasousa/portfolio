@@ -232,6 +232,14 @@ dialog.modal.closing::backdrop{animation:fadeout .16s ease-in forwards}
 @media (max-width:640px){.top nav{gap:10px}.top nav a{font-size:14px;padding:12px 3px}}
 @media (max-width:480px){.brand span{display:none}.top .in{gap:8px}.top nav{gap:6px}.top nav a{font-size:13.5px}}
 
+/* ===== movimento extra ===== */
+.top nav a{position:relative;transition:color .2s}
+.top nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:7px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--out)}
+.top nav a.on{color:var(--gold)}.top nav a.on::after{transform:scaleX(1)}
+.pcard .th{transition:transform .6s var(--out)}
+@media (hover:hover){.pcard:hover .th{transform:scale(1.04)}.ft-links a,.ft-top{transition:color .2s,border-color .2s,transform .2s var(--out)}.ft-top:hover{transform:translateY(-2px)}}
+.ptwo input{font-size:15px;padding-left:10px;padding-right:6px}
+
 /* ===== acabamento ===== */
 .mh{background:#050505}                                   /* cabeçalho do diálogo sólido: o texto que rola não vaza por trás do título */
 dialog.modal{overscroll-behavior:contain}                  /* rolagem do diálogo não passa para a página */
@@ -698,6 +706,22 @@ footer{text-align:left;padding:32px 24px 44px}
       document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--i',Math.min(i,5));io.observe(el)});
     });
   }
+
+
+  // menu: marca a seção atual ao rolar (só cor e uma barra; não bloqueia nada)
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('.top nav a')),map={};
+    links.forEach(function(a){var id=a.getAttribute('href').slice(1),sec=document.getElementById(id);if(sec)map[id]={a:a,s:sec}});
+    var ids=Object.keys(map);if(!ids.length)return;
+    function upd(){
+      var y=window.innerHeight*0.35,cur=null;
+      ids.forEach(function(id){var r=map[id].s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=id});
+      if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];
+      links.forEach(function(a){var on=cur&&map[cur]&&map[cur].a===a;a.classList.toggle('on',!!on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    }
+    var t=0;window.addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;upd()})},{passive:true});
+    window.addEventListener('resize',upd);upd();
+  })();
 
   // botão ímã: só o CTA principal, só com mouse e sem "menos movimento"
   var mag=document.querySelector('.hero .btn.gold');
