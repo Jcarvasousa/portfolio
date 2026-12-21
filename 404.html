@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Página não encontrada · João Vitor</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#000;--line:#1d1d1d;--line2:#2a2a2a;--text:#f2f2ee;--mute:#9a9a93;--gold:#d3aa62;--goldbtn:#cfa763;--font:"Geist","Segoe UI",system-ui,sans-serif;--mono:"Geist Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:32px 24px;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+main{max-width:560px;width:100%}
+.glyph{font:500 clamp(64px,16vw,96px)/1 var(--mono);letter-spacing:-.06em;margin:0 0 20px}.glyph i{color:var(--gold);font-style:normal}
+h1{margin:0 0 12px;font-size:clamp(30px,7vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
+p{margin:0 0 28px;color:var(--mute)}
+code{font-family:var(--mono);color:var(--text);word-break:break-all}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:13px 22px;border-radius:8px;background:var(--goldbtn);color:#000;text-decoration:none;font-weight:500;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+main>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}main>:nth-child(2){animation-delay:60ms}main>:nth-child(3){animation-delay:120ms}main>:nth-child(4){animation-delay:180ms}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="glyph" aria-hidden="true">4<i>0</i>4</div>
+  <h1>Página não encontrada</h1>
+  <p>O endereço <code id="path">que você abriu</code> não existe aqui. Pode ter mudado de lugar ou ter sido digitado errado.</p>
+  <a class="btn" href="/">Voltar para a página inicial</a>
+</main>
+<script>try{var p=location.pathname;if(p&&p!=="/")document.getElementById("path").textContent=p}catch(e){}</script>
+</body>
+</html>
