@@ -293,7 +293,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
 .sa button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.sa{animation:none}}
 /* ===== abas dos diálogos, carrossel, fluxo animado ===== */
-.dtw{display:flex;justify-content:center;margin-top:30px}
+.dtw{position:sticky;top:var(--mhh,66px);z-index:4;display:flex;justify-content:center;margin:30px -28px 0;padding:10px 28px;background:var(--deep);border-bottom:1px solid transparent}
 .dt{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .dt::-webkit-scrollbar{display:none}
 .dt button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:500 14.5px var(--font);cursor:pointer;white-space:nowrap;transition:color .15s,background-color .2s}
@@ -301,7 +301,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
 .dt button[aria-selected=true]{background:var(--text);color:var(--bg)}
 .dt button:focus-visible,.car-b:focus-visible,.car-dots button:focus-visible,.car-track:focus-visible,.dp:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (pointer:coarse){.dt button{min-height:44px}}
-@media (max-width:700px){.dt{flex-wrap:wrap;justify-content:center;border-radius:24px;overflow:visible;gap:2px}.dt button{padding:0 12px;font-size:14px}}
+@media (max-width:700px){.dtw{margin:24px -16px 0;padding:8px 16px;justify-content:flex-start}.dt{flex-wrap:nowrap;gap:2px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}.dt button{padding:0 14px;font-size:14px}}
 .dp{outline:0}.dp[hidden]{display:none}
 .dp:not([hidden]){animation:rise .22s var(--out) both}
 .dp .sec.sub:first-child{padding-top:34px}
@@ -409,9 +409,10 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
 .pbar button{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;font-size:1.1rem}
 .ptop{padding:14px 14px 4px;flex:none}
 .prow{display:flex;align-items:center;gap:4px}
-.pmonth{white-space:nowrap;font-family:"Fraunces",Georgia,serif;font-size:1rem;font-weight:600;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}@media (max-width:400px){.pmonth{font-size:.88rem}.prow{gap:2px}.ptoday{padding:6px 9px}}
+.pmonth{white-space:nowrap;font-family:"Fraunces",Georgia,serif;font-size:1rem;font-weight:600;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}@media (max-width:480px){.pmonth{font-size:.8rem}.prow{gap:2px}.ptoday{padding:6px 7px}.pg{min-width:28px!important}.padd{min-width:40px!important}}
+@media (max-width:360px){.pmonth{font-size:.74rem}.ptoday{font-size:.72rem;padding:6px 6px}.pg{width:26px!important;min-width:26px!important}.padd{min-width:36px!important}}
 .pg{width:34px;height:34px;border-radius:50%;font-size:1.2rem;color:var(--muted)}
-.ptoday{font-weight:700;font-size:.8rem;padding:6px 11px;border-radius:99px;background:var(--paper);border:1px solid var(--line)!important}
+.ptoday{font-weight:700;font-size:.8rem;padding:6px 8px;border-radius:99px;background:var(--paper);border:1px solid var(--line)!important}
 .padd{width:34px;height:34px;border-radius:50%;background:var(--ink)!important;color:var(--cream)!important;font-size:1.3rem;line-height:1}
 .pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
 .pday{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;border-radius:16px;color:var(--muted);transition:background .2s var(--out),color .2s}
@@ -531,14 +532,14 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     <p class="intro" data-en="Maintenance logging and management system for industrial plants, with spare-parts inventory control. It was born from a real problem: without traceability, maintenance and stock turn into unnecessary purchases and idle machines.">Sistema de registro e gestão de manutenção industrial, com controle de estoque de peças. Nasceu de um problema real: sem rastreabilidade, manutenções e estoque viram compras desnecessárias e máquina parada.</p>
     <div class="bar"><a class="btn gold" href="https://frontend-gestao-manutencao.vercel.app" data-en="Open the demo">Abrir a demo</a><a class="btn" href="https://github.com/Jcarvasousa/gestao-manutencao-api"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg><span data-en="View on GitHub">Ver no GitHub</span></a></div>
     <p class="cap" data-en="Sample data. Login: demo / demo123 · the first access can take up to 1 min.">Dados fictícios. Login: demo / demo123 · o primeiro acesso pode levar até 1 min.</p>
-    <div class="dtw"><div class="dt" role="tablist" aria-label="Seções do projeto"><button type="button" role="tab" id="gm-t0" aria-controls="gm-p0" aria-selected="true" tabindex="0" data-en="Demo">Demonstração</button><button type="button" role="tab" id="gm-t1" aria-controls="gm-p1" aria-selected="false" tabindex="-1" data-en="Features">Funcionalidades</button><button type="button" role="tab" id="gm-t2" aria-controls="gm-p2" aria-selected="false" tabindex="-1" data-en="Rules and stack">Regras e stack</button><button type="button" role="tab" id="gm-t3" aria-controls="gm-p3" aria-selected="false" tabindex="-1" data-en="Code">Código</button></div></div>
+    <div class="dtw"><div class="dt" role="tablist" aria-label="Seções do projeto" data-en-aria="Project sections"><button type="button" role="tab" id="gm-t0" aria-controls="gm-p0" aria-selected="true" tabindex="0" data-en="Demo">Demonstração</button><button type="button" role="tab" id="gm-t1" aria-controls="gm-p1" aria-selected="false" tabindex="-1" data-en="Features">Funcionalidades</button><button type="button" role="tab" id="gm-t2" aria-controls="gm-p2" aria-selected="false" tabindex="-1" data-en="Rules and stack">Regras e stack</button><button type="button" role="tab" id="gm-t3" aria-controls="gm-p3" aria-selected="false" tabindex="-1" data-en="Code">Código</button></div></div>
     <div class="dp" role="tabpanel" id="gm-p0" aria-labelledby="gm-t0" tabindex="0"><section class="sec sub" id="video">
   <h2 data-en="Demo">Demonstração</h2>
   <p class="lead" data-en="GestãoManutenção in one minute, straight from the live demo.">O GestãoManutenção em um minuto, direto da demo no ar.</p>
   <div class="vid" id="video-slot">
     <video controls preload="metadata" playsinline poster="poster.jpg" aria-label="Vídeo de demonstração do GestãoManutenção" data-en-aria="GestãoManutenção demo video">
       <source src="gestao-manutencao.mp4" type="video/mp4">
-      Seu navegador não reproduz este vídeo. Abra a demo pelo link do projeto.
+      <span data-en="Your browser can't play this video. Open the demo through the project link.">Seu navegador não reproduz este vídeo. Abra a demo pelo link do projeto.</span>
     </video>
     <button class="play" type="button" aria-label="Reproduzir vídeo" data-en-aria="Play video"><i></i><span data-en="Watch the demo · 1 min">Assistir demonstração · 1 min</span></button>
   </div>
@@ -557,7 +558,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     <div class="dp" role="tabpanel" id="gm-p2" aria-labelledby="gm-t2" tabindex="0" hidden><section class="sec sub" id="roadmap">
   <h2 data-en="Business rules and stack">Regras de negócio e stack</h2>
   <p class="lead" data-en="How the system works inside and what it is delivered with.">Como o sistema funciona por dentro e com o que ele é entregue.</p>
-  <div class="tabs"><div role="tablist" aria-label="Roadmaps"><button role="tab" aria-selected="true" data-t="t1" data-en="Business rules">Regras de negócio</button><button role="tab" aria-selected="false" data-t="t2">Stack</button></div></div>
+  <div class="tabs"><div role="tablist" aria-label="Mapas do projeto" data-en-aria="Project maps"><button role="tab" aria-selected="true" data-t="t1" data-en="Business rules">Regras de negócio</button><button role="tab" aria-selected="false" data-t="t2">Stack</button></div></div>
   <div class="map">
     <div class="tree" id="t1">
       <svg class="cn" aria-hidden="true"></svg>
@@ -600,7 +601,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     <p class="intro" data-en="Personal organizer with an AI agent that works by message. I ask on Telegram or in the app (&amp;ldquo;add gym tomorrow at 7am&amp;rdquo;) and the appointment appears on the right day. Fixed routines come back reset every day, the agent sends three notices a day with what is still pending, and it suggests events from my e-mails, which only enter the calendar after my &amp;ldquo;yes&amp;rdquo;.">Organizador pessoal com um agente de IA que trabalha por mensagem. Peço pelo Telegram ou pelo app (&ldquo;adiciona academia amanhã às 7h&rdquo;) e o compromisso aparece no dia certo. Rotinas fixas voltam zeradas todo dia, o agente manda três avisos por dia com o que ainda está pendente e propõe eventos a partir dos meus e-mails, que só entram na agenda depois do meu &ldquo;sim&rdquo;.</p>
     <div class="bar"><a class="btn gold" href="https://github.com/Jcarvasousa/agenda-agente"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#i-github"/></svg><span data-en="View on GitHub">Ver no GitHub</span></a></div>
     <p class="cap" data-en="Personal use: the app is password-protected and the agent only answers my Telegram.">Uso pessoal: o app é protegido por senha e o agente responde só ao meu Telegram.</p>
-    <div class="dtw"><div class="dt" role="tablist" aria-label="Seções do projeto"><button type="button" role="tab" id="ag-t0" aria-controls="ag-p0" aria-selected="true" tabindex="0" data-en="Agent demo">Demo do agente</button><button type="button" role="tab" id="ag-t1" aria-controls="ag-p1" aria-selected="false" tabindex="-1" data-en="Screens">Telas</button><button type="button" role="tab" id="ag-t2" aria-controls="ag-p2" aria-selected="false" tabindex="-1" data-en="Features">Funcionalidades</button><button type="button" role="tab" id="ag-t3" aria-controls="ag-p3" aria-selected="false" tabindex="-1" data-en="Stack and architecture">Stack e arquitetura</button></div></div>
+    <div class="dtw"><div class="dt" role="tablist" aria-label="Seções do projeto" data-en-aria="Project sections"><button type="button" role="tab" id="ag-t0" aria-controls="ag-p0" aria-selected="true" tabindex="0" data-en="Agent demo">Demo do agente</button><button type="button" role="tab" id="ag-t1" aria-controls="ag-p1" aria-selected="false" tabindex="-1" data-en="Screens">Telas</button><button type="button" role="tab" id="ag-t2" aria-controls="ag-p2" aria-selected="false" tabindex="-1" data-en="Features">Funcionalidades</button><button type="button" role="tab" id="ag-t3" aria-controls="ag-p3" aria-selected="false" tabindex="-1" data-en="Stack and architecture">Stack e arquitetura</button></div></div>
     <div class="dp" role="tabpanel" id="ag-p0" aria-labelledby="ag-t0" tabindex="0"><section class="sec sub" id="demo-sec">
       <h2 data-en="Try the agent">Experimente o agente</h2>
       <p class="lead" data-en="Type in your own words or use the app next to it: tap the circle to complete, the days to browse, ✎ to edit and + to create. Only events coming from e-mail wait for approval.">Escreva do seu jeito ou use o app ao lado: toque na bolinha para concluir, nos dias para navegar, no ✎ para editar e no + para criar. Só eventos vindos do e-mail esperam aprovação.</p>
@@ -804,7 +805,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
       var m=document.getElementById(btn.dataset.open),src=btn.closest('.pcard')||btn;
       m.classList.remove('closing');
       m.querySelectorAll('.dt').forEach(function(t){t.__reset()});
-      m.showModal();m.scrollTop=0;drawAll();requestAnimationFrame(drawAll);
+      m.showModal();m.scrollTop=0;var mh=m.querySelector('.mh');if(mh)m.style.setProperty('--mhh',mh.offsetHeight+'px');drawAll();requestAnimationFrame(function(){drawAll();window.dispatchEvent(new Event('resize'))});
       setOrigin(m,src);origin[m.id]=src;
     });
   });
@@ -963,7 +964,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
       which:'Qual deles? ',nothingDay:'Não achei nada nesse dia.',whichDel:'Qual compromisso devo apagar?',whichDone:'Qual compromisso você concluiu?',moveTo:'Mover para quando? Ex.: "passa a reunião para sexta às 10h".',noNew:'Não entendi o novo dia ou horário.',
       noMail:'Nenhum e-mail novo agora.',yes:'Sim',no:'Não',ignored:'Ok, ignorei. 👍',free:'Dia livre 🎉',thisWeek:'Esta semana:',nextWeek:'Semana que vem:',freeWeek:'Semana livre 🎉',
       dd:function(d){return p2(d.getDate())+'/'+p2(d.getMonth()+1)},
-      mon:function(d){return cap(this.MES[d.getMonth()])+' '+d.getFullYear()},
+      mon:function(d,s){return cap(s?this.MES[d.getMonth()].slice(0,3):this.MES[d.getMonth()])+' '+d.getFullYear()},
       head:function(d){return cap(this.DIA[d.getDay()])+', '+d.getDate()+' de '+this.MES[d.getMonth()]},
       aria:function(d){return this.DIA[d.getDay()]+', '+d.getDate()+' de '+this.MES[d.getMonth()]},
       t:function(t){return t},
@@ -1004,7 +1005,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
       which:'Which one? ',nothingDay:'I found nothing on that day.',whichDel:'Which appointment should I delete?',whichDone:'Which appointment did you complete?',moveTo:'Move it to when? E.g.: "move the meeting to Friday at 10am".',noNew:'I didn\'t get the new day or time.',
       noMail:'No new e-mails right now.',yes:'Yes',no:'No',ignored:'OK, ignored it. 👍',free:'Free day 🎉',thisWeek:'This week:',nextWeek:'Next week:',freeWeek:'Free week 🎉',
       dd:function(d){return this.MES[d.getMonth()].slice(0,3)+' '+d.getDate()},
-      mon:function(d){return this.MES[d.getMonth()]+' '+d.getFullYear()},
+      mon:function(d,s){return (s?this.MES[d.getMonth()].slice(0,3):this.MES[d.getMonth()])+' '+d.getFullYear()},
       head:function(d){return this.DIA[d.getDay()]+', '+this.MES[d.getMonth()]+' '+d.getDate()},
       aria:function(d){return this.DIA[d.getDay()]+', '+this.MES[d.getMonth()]+' '+d.getDate()},
       t:function(t){var h=+t.slice(0,2);return (h%12||12)+':'+t.slice(3)+' '+(h<12?'AM':'PM')},
@@ -1199,7 +1200,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     var pt=el('div','ptop'),row=el('div','prow');
     function b(cls,txt,f,label,fn){var x=el('button',cls,txt);x.type='button';x.setAttribute('data-f',f);if(label)x.setAttribute('aria-label',label);x.addEventListener('click',fn);return x}
     row.appendChild(b('pg','‹','prev',T.prev,function(){sel=addD(sel,-7);render()}));
-    row.appendChild(el('div','pmonth',T.mon(sel)));
+    var pm=el('div','pmonth',T.mon(sel));pm.title='';row.appendChild(pm);
     row.appendChild(b('pg','›','next',T.next,function(){sel=addD(sel,7);render()}));
     row.appendChild(b('ptoday',T.today,'today',null,function(){sel=today;render()}));
     row.appendChild(b('padd','+','add',T.newEv,function(ev2){openSheet(null,ev2.currentTarget)}));
@@ -1212,7 +1213,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
       x.appendChild(el('small','',T.DS[d.getDay()]));x.appendChild(el('b','',d.getDate()));x.appendChild(el('i'));
       x.addEventListener('click',function(){sel=d;render()});wk.appendChild(x);
     })(i)}
-    pt.appendChild(wk);pmain.appendChild(pt);
+    pt.appendChild(wk);pmain.appendChild(pt);fitMonth();
     var sc=el('div','pscroll');
     sc.appendChild(el('h3','phd',T.head(sel)));
     var ks=key(sel);
@@ -1236,6 +1237,15 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     pmain.appendChild(sc);sc.scrollTop=st;
     if(f){var t=pmain.querySelector('[data-f="'+f+'"]');if(t)t.focus({preventScroll:true})}
   }
+
+  function fitMonth(){
+    var pm=pmain.querySelector('.pmonth');if(!pm)return;
+    pm.textContent=T.mon(sel);
+    if(pm.scrollWidth>pm.clientWidth)pm.textContent=T.mon(sel,true);
+  }
+  window.addEventListener('resize',fitMonth);
+  if(window.ResizeObserver)new ResizeObserver(fitMonth).observe(phone);
+  if(document.fonts){document.fonts.ready.then(fitMonth);document.fonts.addEventListener('loadingdone',fitMonth)}
 
   /* folha de novo/editar (igual ao app) */
   var sheetOpener=null;
@@ -1514,7 +1524,6 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
   function setL(l){L=l==='en'?'en':'pt';T=I[L];labels();init()}
   forms.forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var v=f.q.value;f.q.value='';handle(v)})});
   root.querySelector('[data-reset]').addEventListener('click',init);
-  root.querySelectorAll('.tform input,.pbar input').forEach(function(i){i.addEventListener('focus',function(){setTimeout(function(){i.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},320)})});
   window.__demo={parse:parse,intent:intent,strip:strip};
   window.__demoLang=setL;
   labels();init();
