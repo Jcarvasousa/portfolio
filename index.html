@@ -5,7 +5,7 @@
 <title>João Vitor · AI Engineering</title>
 <meta name="description" content="Estudante de ADS · AI Engineering · Agentes de IA, Python e Java. Projetos: GestãoManutenção e Agenda com Agente.">
 <meta name="claude:search" content="Site de apresentação de João Vitor, AI Engineering em formação. Fundo preto com detalhes dourados: hero com foto, stack com logos, vídeo de demonstração do projeto GestãoManutenção, funcionalidades, código aberto, roadmap do projeto, sobre e contato.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <script>try{var _t=localStorage.getItem("theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -111,8 +111,7 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 /* stack */
 .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:36px}
 @media (max-width:640px){.stack{grid-template-columns:repeat(2,1fr);gap:10px}.pj{padding:22px}}
-.tech{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:24px 14px;text-align:center;transition:border-color .2s,transform .2s}
-.tech:hover{border-color:var(--gold);transform:translateY(-3px)}
+.tech{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:24px 14px;text-align:center}
 .tech svg{width:46px;height:46px;display:block;margin:0 auto 12px}.tech b{font-weight:500;font-size:16px}
 
 /* projetos */
@@ -186,19 +185,19 @@ body:has(dialog[open]){overflow:hidden}
 .btn:active,.tabs button:active,.mx:active{transform:scale(.97)}
 /* entrada do hero em cascata (stagger): primeira visita = momento raro, pode ser mais caprichado */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero .txt>*{animation:rise .5s var(--out) both}
+.hero .txt>*{animation:rise .3s var(--out) both}
 .hero .txt>:nth-child(2){animation-delay:60ms}.hero .txt>:nth-child(3){animation-delay:120ms}
 .hero .txt>:nth-child(4){animation-delay:180ms}.hero .txt>:nth-child(5){animation-delay:240ms}
 .hero .txt>:nth-child(6){animation-delay:300ms}.hero .txt>:nth-child(7){animation-delay:360ms}
-.hero .pic{animation:rise .6s .15s var(--out) both}
+.hero .pic{animation:rise .3s .1s var(--out) both}
 /* revelar ao rolar, em cascata (só com JS; sem JS tudo aparece normal) */
-.js .rv{opacity:0;transform:translateY(14px)}
-.js .rv.in{opacity:1;transform:none;transition:opacity .45s var(--out),transform .45s var(--out);transition-delay:calc(var(--i,0)*55ms)}
+.js .rv{opacity:0;transform:translateY(12px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .28s var(--out),transform .28s var(--out);transition-delay:calc(var(--i,0)*40ms)}
 @media print{.js .rv{opacity:1!important;transform:none!important}}
 /* cartões: elevação no hover (só com mouse), usando a propriedade translate para não brigar com o reveal */
 @media (hover:hover){
-  .pcard,.edu article{transition:translate .2s var(--out),border-color .2s,box-shadow .2s}
-  .pcard:hover,.edu article:hover{translate:0 -3px;border-color:var(--gold);box-shadow:0 16px 32px -18px rgba(211,170,98,.3)}
+  .pcard,.edu article,.tech{transition:translate .2s var(--out),border-color .2s,box-shadow .2s}
+  .pcard:hover,.edu article:hover,.tech:hover{translate:0 -3px;border-color:var(--gold);box-shadow:0 16px 32px -18px rgba(211,170,98,.3)}
 }
 /* botão ímã: só o botão principal do hero, só com mouse */
 .btn.mag{transition:border-color .15s,background .15s,transform .15s,translate .25s var(--out)}
@@ -214,8 +213,8 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes nodein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .tree.swap .node,.tree.swap .core{animation:nodein .3s var(--out) both;animation-delay:calc(var(--n,0)*30ms)}
 /* janela de detalhes: nasce do botão que abriu e volta para ele */
-@keyframes popin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@keyframes popout{from{opacity:1;transform:none}to{opacity:0;transform:scale(.92)}}
+@keyframes popin{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
+@keyframes popout{from{opacity:1;transform:none}to{opacity:0;transform:scale(.86)}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes fadeout{from{opacity:1}to{opacity:0}}
 dialog.modal[open]{animation:popin .24s var(--out)}
@@ -254,7 +253,7 @@ html.tt,html.tt *{transition:background-color .25s,color .25s,border-color .25s!
 .ctl-b:hover{border-color:var(--gold)}.ctl-b:active{transform:scale(.94)}
 .ctl-b svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ctl-b .moon{display:none}html[data-theme=light] .ctl-b .sun{display:none}html[data-theme=light] .ctl-b .moon{display:block}
-@media (max-width:640px){.hr{gap:8px}.ctl{gap:3px}.ctl-b{min-width:34px;height:34px;padding:0 6px}}
+@media (max-width:640px){.hr{gap:8px}.ctl{gap:3px}.ctl-b{min-width:34px;height:34px;padding:0 6px}.ctl-b::after{inset:-5px}.brand{position:relative}.brand::after{content:"";position:absolute;inset:-5px}.top nav{gap:8px}.top nav a{padding:0 4px;min-height:44px;display:inline-flex;align-items:center}}
 @media (max-width:360px){.top .in{padding:0 10px;gap:6px}.brand img{width:30px;height:30px}.top nav{gap:2px}.top nav a{font-size:12px;padding:12px 2px}.hr{gap:4px}.ctl{gap:2px}.ctl-b{min-width:28px;height:30px;padding:0 3px}}
 
 /* ===== acabamento ===== */
@@ -272,6 +271,27 @@ footer{text-align:left;padding:32px 24px 44px}
 @media (pointer:coarse){.ln a,.mail{display:inline-flex;align-items:center;min-height:44px}.brand{position:relative}.brand::after{content:"";position:absolute;inset:-6px}}
 @media (max-width:560px){.ft{flex-direction:column;align-items:flex-start}.ft-links{margin-left:-12px}}
 
+
+/* fundo do hero: preto segura a base, meia-noite aparece atrás do título, violeta bem apagado, grão fino contra faixas */
+:root{--hg1:rgba(10,25,49,.95);--hg2:rgba(138,43,226,.10);--grain:.055}
+html[data-theme=light]{--hg1:rgba(10,25,49,.05);--hg2:rgba(138,43,226,.04);--grain:.02}
+main{position:relative;isolation:isolate}
+main::before,main::after{content:"";position:absolute;left:0;right:0;top:0;height:min(980px,130vh);z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+main::before{background:radial-gradient(62% 70% at 16% 36%,var(--hg1),transparent 72%),radial-gradient(46% 56% at 88% 18%,var(--hg2),transparent 72%)}
+main::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");background-size:180px;opacity:var(--grain)}
+html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
+@media print{main::before,main::after{display:none}}
+
+/* agente do site (easter egg): aparece só depois de cliques repetidos na marca */
+.sa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:min(340px,calc(100% - 32px));padding:16px 16px 14px;border:1px solid var(--line2);border-radius:16px;background:var(--deep);color:var(--text);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);animation:rise .24s var(--out) both}
+.sa[hidden]{display:none}
+.sa p{margin:0 28px 12px 0;font-size:15.5px;line-height:1.5}
+.sa b{display:block;margin-bottom:4px;font-weight:600}
+.sa .sa-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;border-radius:50%}
+.sa .sa-x:hover{color:var(--text)}
+.sa .sa-go{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--goldbtn);color:#1a1405;font:600 15px var(--font);cursor:pointer}
+.sa button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sa{animation:none}}
 /* ===== abas dos diálogos, carrossel, fluxo animado ===== */
 .dtw{display:flex;justify-content:center;margin-top:30px}
 .dt{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -295,7 +315,7 @@ footer{text-align:left;padding:32px 24px 44px}
 .car-b{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer;transition:border-color .15s}
 .car-b:hover{border-color:var(--gold)}.car-b:disabled{opacity:.35;cursor:default}
 .car-dots{display:flex;gap:2px}
-.car-dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
+.car-dots button{width:34px;height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
 .car-dots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--line2);transition:background-color .2s,transform .2s var(--out)}
 .car-dots button[aria-current=true]::after{background:var(--gold);transform:scale(1.25)}
 .flow{list-style:none;margin:30px auto 0;padding:0;display:flex;align-items:stretch;justify-content:center;max-width:960px}
@@ -389,7 +409,7 @@ footer{text-align:left;padding:32px 24px 44px}
 .pbar button{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;font-size:1.1rem}
 .ptop{padding:14px 14px 4px;flex:none}
 .prow{display:flex;align-items:center;gap:4px}
-.pmonth{white-space:nowrap;font-family:"Fraunces",Georgia,serif;font-size:1rem;font-weight:600;flex:1;text-align:center}
+.pmonth{white-space:nowrap;font-family:"Fraunces",Georgia,serif;font-size:1rem;font-weight:600;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}@media (max-width:400px){.pmonth{font-size:.88rem}.prow{gap:2px}.ptoday{padding:6px 9px}}
 .pg{width:34px;height:34px;border-radius:50%;font-size:1.2rem;color:var(--muted)}
 .ptoday{font-weight:700;font-size:.8rem;padding:6px 11px;border-radius:99px;background:var(--paper);border:1px solid var(--line)!important}
 .padd{width:34px;height:34px;border-radius:50%;background:var(--ink)!important;color:var(--cream)!important;font-size:1.3rem;line-height:1}
@@ -413,8 +433,8 @@ footer{text-align:left;padding:32px 24px 44px}
 .pck{flex:none;width:30px;height:30px;border-radius:50%!important;border:2.5px solid rgba(43,38,32,.35)!important;display:grid;place-items:center;font-size:.9rem;color:transparent}
 .acard.done{opacity:.55}.acard.done b{text-decoration:line-through}.acard.done .pck{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--cream)}
 .dnote{max-width:900px;margin:14px auto 0;text-align:center;color:var(--mute);font-size:13.5px}
-@media (max-width:760px){.demo{grid-template-columns:1fr}.tg{height:min(68vh,500px)}.phone{height:min(78vh,580px);width:min(100%,380px);justify-self:center}.tb{max-width:92%}}
-@media (pointer:coarse){.ped,.psx{min-width:44px;min-height:44px}.pprimary,.psoft,.pdanger{min-height:44px}.pg{min-width:30px;min-height:44px}.padd,.pck{min-width:44px;min-height:44px}.pday{min-height:56px}.ptoday{min-height:44px}.tchips button{min-height:44px}.thead .btn.sm{min-height:44px}.tkb button{min-height:44px}.pbar button{width:44px;height:44px}}
+@media (max-width:760px){.demo{grid-template-columns:1fr}.tchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tchips::-webkit-scrollbar{display:none}.tchips button{min-height:44px}.tg{height:min(68vh,500px)}.phone{height:min(78vh,580px);width:min(100%,380px);justify-self:center}.tb{max-width:92%}}
+@media (pointer:coarse){.ped,.psx{min-width:44px;min-height:44px}.pprimary,.psoft,.pdanger{min-height:44px}.pg{min-width:32px;min-height:44px}.padd,.pck{min-width:44px;min-height:44px}.pday{min-height:56px}.ptoday{min-height:44px}.tchips button{min-height:44px}.thead .btn.sm{min-height:44px}.tkb button{min-height:44px}.pbar button{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.psheet,.pscrim{animation:none}.tlog .tb,.tlog .ttyp,.acard.new{animation:none}.ttyp i{animation:none;opacity:.7}.pday{transition:none}}
 </style>
 </head>
@@ -640,6 +660,7 @@ footer{text-align:left;padding:32px 24px 44px}
   <div class="bar"><a class="btn gold" href="mailto:jvc.carvalho14@gmail.com" data-en="Send e-mail">Enviar e-mail</a><a class="btn" href="https://www.linkedin.com/in/joaovitorcarvalhodesousa">LinkedIn</a><a class="btn" href="https://github.com/Jcarvasousa">GitHub</a></div>
 </section>
 </main>
+<div class="sa" id="sa" role="status" aria-live="polite" hidden><button type="button" class="sa-x" aria-label="Fechar" data-en-aria="Close">✕</button><p><b data-en="Hi, I'm the site's agent 👋">Oi, sou o agente do site 👋</b><span data-en="Want a quick tour of the projects?">Quer um tour rápido pelos projetos?</span></p><button type="button" class="sa-go" data-en="Take the tour">Fazer o tour</button></div>
 <footer>
   <div class="ft">
     <div class="ft-id"><b>João Vitor Carvalho de Sousa</b><span>© <span id="yr">2026</span> · AI Engineering</span></div>
@@ -801,7 +822,7 @@ footer{text-align:left;padding:32px 24px 44px}
       es.forEach(function(e){
         if(!e.isIntersecting)return;
         io.unobserve(e.target);e.target.classList.add('in');
-        setTimeout(function(){e.target.classList.remove('rv')},900);
+        setTimeout(function(){e.target.classList.remove('rv')},700);
       });
     },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     groups.forEach(function(sel){
@@ -870,6 +891,24 @@ footer{text-align:left;padding:32px 24px 44px}
     bl.addEventListener('click',function(){setLang(lang==='en'?'pt':'en',true)});
     paintTheme();
     if(get('lang')==='en')setLang('en',false);
+  })();
+
+
+  // easter egg: 5 cliques na marca em 3,5 s chamam o "agente" do site (nunca aparece sozinho)
+  (function(){
+    var br=document.querySelector('.brand'),sa=document.getElementById('sa');if(!br||!sa)return;
+    var n=0,t0=0,x=sa.querySelector('.sa-x'),go=sa.querySelector('.sa-go');
+    function hide(){sa.hidden=true}
+    br.addEventListener('click',function(){
+      var now=Date.now();if(now-t0>3500)n=0;if(!n)t0=now;n++;
+      if(n>=5){n=0;sa.hidden=false}
+    });
+    x.addEventListener('click',hide);
+    go.addEventListener('click',function(){
+      hide();var p=document.getElementById('projetos');
+      if(p){p.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});p.setAttribute('tabindex','-1');p.focus({preventScroll:true})}
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sa.hidden&&!document.querySelector('dialog[open]'))hide()});
   })();
 
   // botão ímã: só o CTA principal, só com mouse e sem "menos movimento"
@@ -1475,6 +1514,7 @@ footer{text-align:left;padding:32px 24px 44px}
   function setL(l){L=l==='en'?'en':'pt';T=I[L];labels();init()}
   forms.forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var v=f.q.value;f.q.value='';handle(v)})});
   root.querySelector('[data-reset]').addEventListener('click',init);
+  root.querySelectorAll('.tform input,.pbar input').forEach(function(i){i.addEventListener('focus',function(){setTimeout(function(){i.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},320)})});
   window.__demo={parse:parse,intent:intent,strip:strip};
   window.__demoLang=setL;
   labels();init();
