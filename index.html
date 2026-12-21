@@ -1154,7 +1154,15 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     o=o.replace(/^\s*(?:please\s+)?(?:(?:can you |could you |i want to |i need to |i have to |i'?m going to |i will |i'?ll |i |need to |have to )?(?:add|book|schedule|set(?: up)?|create|put|plan|note|make|remind me(?: to)?|remind|have|need|got|want|delete|remove|cancel|clear|drop|erase|move|reschedule|postpone|push|shift|change|switch|delay|mark|check off|tick|finished|completed|did|done with|show|list|see)\b\s*)+/i,'');
     r.title=tidy(o);return r;
   }
-  function parse(text){return L==='en'?parseEN(text):parsePT(text)}
+  var PL=L;
+  var PTW=/\b(marca|marque|marcar|adiciona|adicione|coloca|coloque|apaga|apague|exclui|cancela|cancele|muda|mude|mova|remarca|hoje|amanha|segunda|terca|quarta|quinta|sexta|sabado|domingo|manha|tarde|noite|pra|para|com|na|dia|semana|meu|minha|preciso|tenho|quero|vou|valeu|obrigad[oa]|oi|ola|tem|que|um|uma|as|ao|depois|proxima|proximo|academia|dentista|almoco|reuniao)\b/g;
+  var ENW=/\b(book|add|schedule|set|remind|delete|remove|move|reschedule|postpone|today|tomorrow|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|morning|afternoon|evening|night|at|with|my|the|to|for|am|pm|have|need|want|going|what|show|gym|lunch|meeting)\b/g;
+  function detectLang(text){
+    var n=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    var p=(n.match(PTW)||[]).length+(/[ãõçáéíóúâêô]/i.test(text)?1:0),e=(n.match(ENW)||[]).length;
+    return p>e?'pt':e>p?'en':L;
+  }
+  function parse(text){return PL==='en'?parseEN(text):parsePT(text)}
   var BAD=/\b(droga|drogas|maconha|cocaina|crack|trafic\w*|roubar|roubo|furtar|furto|assaltar|assalto|matar|assassin\w*|sequestr\w*|estupr\w*|bomba|explosiv\w*|arma de fogo|comprar arma|golpe|fraude|lavar dinheiro|hackear|invadir (a |o )?(conta|sistema)|clonar cart\w*|espancar|agredir|suicid\w*|pedofil\w*|contrabando|sonegar|me matar|envenenar|extors\w*|chantage\w*|drugs?|weed|cocaine|heroin|traffick\w*|steal\w*|theft|rob|robbery|burglar\w*|kill\w*|murder\w*|kidnap\w*|rape|bombs?|firearms?|buy a gun|scam\w*|fraud|launder\w*|hack\w*|clone (a )?card|beat up|assault\w*|pedophil\w*|smuggl\w*|tax evasion|poison\w*|extort\w*|blackmail\w*)\b/;
   var HELP=/\b(ajuda|help|como funciona|o que (voce|vc) (faz|sabe|pode)|quem (e|eh) (voce|vc)|o que (da|posso|pode) (pra|para) (fazer|pedir)|comandos|how does (it|this) work|what (can|do) you (do|know)|who are you|commands|what can i (ask|do))\b/;
   var HI=/^(oi+|ola|opa|e ai|eae|hey|hello|hi+|yo|bom dia|boa tarde|boa noite|good (morning|afternoon|evening)|tudo bem|td bem|fala|sup|what's up)\b/;
@@ -1173,7 +1181,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     if(HI.test(n)&&w<=3)return 'hi';
     if(THX.test(n)&&w<=3)return 'thx';
     if(/\be-?mail\b/.test(n)||/\binbox\b/.test(n))return 'mail';
-    if(L==='en'){
+    if(PL==='en'){
       if(/^(mark|check off|tick)\b.*\b(done|complete\w*|finished)\b/.test(n)||/^(i )?(finished|completed|did|done with)\b/.test(n))return 'done';
       if(/^(delete|remove|cancel|clear|drop|erase|scrap)\b/.test(n))return 'del';
       if(/^(move|reschedule|postpone|push|shift|change|switch|delay)\b/.test(n))return 'move';
@@ -1451,7 +1459,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     });
   }
   async function doMove(k,text){
-    var m=(L==='en'?/^(.*?)\s+(?:to|until|for)\s+(.*)$/i:/^(.*?)\s+(?:para|pra|pro)\s+(.*)$/i).exec(text);
+    var m=(PL==='en'?/^(.*?)\s+(?:to|until|for)\s+(.*)$/i:/^(.*?)\s+(?:para|pra|pro)\s+(.*)$/i).exec(text);
     if(!m)return bot(k,function(b){txt(b,T.moveTo)},450);
     var tgt=parse(m[1]),spec=parse(m[2]),xs=find(tgt.title,tgt.date);
     if(spec.bad)return bot(k,function(b){txt(b,spec.bad)},450);
@@ -1495,9 +1503,11 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
   }
   function handle(text){
     text=text.trim();if(!text)return;
-    var n=strip(text);me(text);
+    var n=strip(text);me(text);PL=detectLang(text);
+    try{
     if(pend&&pend.answer(n,text))return;
     var k=++run;clearTyping();closePending();route(k,text,n);
+    }finally{PL=L}
   }
   function init(){
     run++;pend=null;clearTyping();log.textContent='';
@@ -1521,7 +1531,7 @@ html[data-theme=light] main::after{mix-blend-mode:multiply;filter:invert(1)}
     var ch=q('.tchips');ch.textContent='';
     T.chips.forEach(function(c){var x=el('button',null,c[0]);x.type='button';x.setAttribute('data-say',c[1]||c[0]);x.addEventListener('click',function(){handle(x.dataset.say)});ch.appendChild(x)});
   }
-  function setL(l){L=l==='en'?'en':'pt';T=I[L];labels();init()}
+  function setL(l){L=l==='en'?'en':'pt';PL=L;T=I[L];labels();init()}
   forms.forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var v=f.q.value;f.q.value='';handle(v)})});
   root.querySelector('[data-reset]').addEventListener('click',init);
   window.__demo={parse:parse,intent:intent,strip:strip};
