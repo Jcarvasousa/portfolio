@@ -1,9 +1,18 @@
 # Portfólio — João Vitor Carvalho de Sousa
 
-Site pessoal de apresentação: sobre, projeto em destaque (GestãoManutenção), stack, formação e cursos.
+No ar em [jcarvasousa.dev](https://jcarvasousa.dev).
 
-- Página única em HTML e CSS, sem build.
-- Vídeo de apresentação do projeto em `gestao-manutencao.mp4`.
-- Publicado na Vercel, com deploy automático a cada commit na branch `main`.
+Site pessoal de página única, com as seções Sobre, Stack, Projetos e Contato, tema claro/escuro e versão em português e inglês.
 
-Projeto em destaque: [código](https://github.com/Jcarvasousa/gestao-manutencao-api) · [demo](https://frontend-gestao-manutencao.vercel.app)
+## Projetos apresentados
+
+- **GestãoManutenção**: [API](https://github.com/Jcarvasousa/gestao-manutencao-api) · [demo](https://frontend-gestao-manutencao.vercel.app)
+- **Agenda com Agente**: telas e demonstração simulada do agente no próprio site.
+
+## Rodar localmente
+
+```bash
+python3 -m http.server
+```
+
+Publicado na Vercel, com deploy automático a cada push na branch `main`.
